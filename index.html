@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>沈婧怡 · HR & 创造者</title>
+<style>
+/* ===== Reset & Base ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#3d3929;background:#faf5ed;line-height:1.7;overflow-x:hidden}
+::selection{background:#e8b730;color:#3d3929}
+
+/* ===== Colors ===== */
+:root{
+  --cream:#faf5ed;--warm-white:#fffaf2;--card-bg:#fff;
+  --text:#3d3929;--text-light:#7a7568;--text-lighter:#b0a99a;
+  --accent:#e8b730;--accent-dark:#c99a20;
+  --blue:#5674b9;--purple:#7c5cbf;--green:#5b9a6f;--red:#c4554d;
+  --border:#e8e2d4;--shadow:0 2px 12px rgba(0,0,0,0.06);
+  --shadow-lg:0 8px 32px rgba(0,0,0,0.10);
+}
+
+/* ===== Pegboard Pattern ===== */
+.pegboard{
+  background-color:#faf5ed;
+  background-image:radial-gradient(circle,#ddd6c4 1.2px,transparent 1.2px);
+  background-size:24px 24px;
+}
+
+/* ===== Nav ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;mix-blend-mode:difference;color:#fff}
+.nav-brand{font-weight:800;font-size:1rem;letter-spacing:0.04em}
+.nav-links{display:flex;gap:20px;list-style:none}
+.nav-links a{color:inherit;text-decoration:none;font-size:0.8rem;font-weight:500;opacity:0.7;transition:opacity 0.2s}
+.nav-links a:hover{opacity:1}
+@media(max-width:640px){.nav-links{display:none}}
+
+/* ===== Section Base ===== */
+.section{padding:80px 24px;max-width:1000px;margin:0 auto}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent-dark);margin-bottom:16px}
+.section-label::before{content:'';width:20px;height:2px;background:var(--accent)}
+.section-title{font-size:2rem;font-weight:800;margin-bottom:8px;color:var(--text);letter-spacing:-0.02em}
+.section-sub{font-size:0.95rem;color:var(--text-light);margin-bottom:48px;max-width:500px}
+
+/* ===== Hero ===== */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;padding:120px 24px 80px;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(232,183,48,0.08),transparent 70%);pointer-events:none}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:var(--card-bg);border:1px solid var(--border);border-radius:100px;padding:6px 16px;font-size:0.78rem;color:var(--text-light);margin-bottom:28px;box-shadow:var(--shadow)}
+.hero-tag .dot{width:7px;height:7px;border-radius:50%;background:#5b9a6f;animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.5)}}
+.hero h1{font-size:clamp(2.8rem,7vw,5rem);font-weight:900;letter-spacing:-0.03em;line-height:1.1;margin-bottom:16px;color:var(--text)}
+.hero h1 em{font-style:normal;color:var(--accent-dark);position:relative}
+.hero h1 em::after{content:'';position:absolute;bottom:2px;left:0;right:0;height:8px;background:rgba(232,183,48,0.25);z-index:-1}
+.hero-desc{font-size:1.1rem;color:var(--text-light);max-width:460px;margin-bottom:36px;line-height:1.8}
+.hero-stats{display:flex;gap:32px;margin-bottom:40px;flex-wrap:wrap;justify-content:center}
+.hero-stat{text-align:center}
+.hero-stat-num{font-size:1.8rem;font-weight:800;color:var(--text);line-height:1.2}
+.hero-stat-label{font-size:0.72rem;color:var(--text-lighter);text-transform:uppercase;letter-spacing:0.06em}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);animation:bounce 2s infinite}
+.hero-scroll span{font-size:0.7rem;color:var(--text-lighter);letter-spacing:0.06em}
+.hero-scroll .arrow{display:block;text-align:center;font-size:0.9rem;margin-top:4px}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ===== Hanging Card System ===== */
+.hook-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px 24px;margin-top:48px}
+.hook-card{position:relative;padding-top:28px}
+.hook-card::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:32px;height:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28'%3E%3Cpath d='M10 28V14c0-3 2-6 6-6s6 3 6 6v14' fill='none' stroke='%23999588' stroke-width='2.5'/%3E%3Ccircle cx='14' cy='10' r='1.5' fill='%23999588'/%3E%3Ccircle cx='18' cy='10' r='1.5' fill='%23999588'/%3E%3C/svg%3E") no-repeat center;background-size:contain;z-index:2}
+.hook-card .card-inner{background:var(--card-bg);border-radius:16px;padding:24px;box-shadow:var(--shadow);transition:transform 0.3s ease,box-shadow 0.3s ease;border:1px solid var(--border);position:relative;height:100%}
+.hook-card:hover .card-inner{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.hook-card .card-img{width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:16px}
+.hook-card .card-tag{display:inline-block;font-size:0.68rem;font-weight:700;padding:3px 10px;border-radius:100px;margin-bottom:10px;letter-spacing:0.04em}
+.tag-yellow{background:#fef3c7;color:#92400e}
+.tag-blue{background:#dbeafe;color:#1e40af}
+.tag-purple{background:#ede9fe;color:#6d28d9}
+.tag-green{background:#d1fae5;color:#065f46}
+.tag-red{background:#fee2e2;color:#991b1b}
+.hook-card .card-title{font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:4px}
+.hook-card .card-sub{font-size:0.8rem;color:var(--text-lighter);margin-bottom:12px}
+.hook-card .card-desc{font-size:0.82rem;color:var(--text-light);line-height:1.7;margin-bottom:16px}
+.hook-card .card-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:0.72rem;color:var(--text-lighter)}
+.hook-card .card-meta span{display:flex;align-items:center;gap:4px}
+
+/* ===== About Section ===== */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about-text{font-size:0.95rem;color:var(--text-light);line-height:1.9}
+.about-text strong{color:var(--text)}
+.about-img{background:linear-gradient(135deg,#5674b9 0%,#7c5cbf 100%);border-radius:24px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
+.about-img-content{text-align:center;color:#fff;padding:32px;z-index:1}
+.about-img-content .school{font-size:1.4rem;font-weight:800;margin-bottom:4px}
+.about-img-content .degree{font-size:0.9rem;opacity:0.85;margin-bottom:16px}
+.about-img-content .badge{display:inline-block;background:rgba(255,255,255,0.2);padding:4px 14px;border-radius:100px;font-size:0.75rem;font-weight:600;margin:2px}
+.about-img::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='20' cy='20' r='1' fill='rgba(255,255,255,0.15)'/%3E%3Ccircle cx='40' cy='10' r='1.5' fill='rgba(255,255,255,0.1)'/%3E%3Ccircle cx='80' cy='30' r='1' fill='rgba(255,255,255,0.12)'/%3E%3Ccircle cx='60' cy='70' r='2' fill='rgba(255,255,255,0.08)'/%3E%3Ccircle cx='30' cy='85' r='1' fill='rgba(255,255,255,0.1)'/%3E%3Ccircle cx='85' cy='80' r='1.5' fill='rgba(255,255,255,0.1)'/%3E%3C/svg%3E")}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr}}
+
+/* ===== Skills Tags ===== */
+.skills-cloud{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.skill-tag{padding:6px 16px;border-radius:100px;font-size:0.78rem;font-weight:600;border:1px solid var(--border);background:var(--card-bg);color:var(--text-light);transition:all 0.2s}
+.skill-tag:hover{background:var(--accent);border-color:var(--accent);color:var(--text);transform:translateY(-2px);cursor:default}
+.skill-tag.highlight{background:var(--accent);border-color:var(--accent);color:var(--text);font-weight:700}
+
+/* ===== Experience Timeline ===== */
+.timeline{position:relative;padding-left:40px;margin-top:48px}
+.timeline::before{content:'';position:absolute;left:16px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--border),var(--border));border-radius:1px}
+.timeline-item{position:relative;margin-bottom:48px}
+.timeline-item:last-child{margin-bottom:0}
+.timeline-item::before{content:'';position:absolute;left:-40px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--cream);box-shadow:0 0 0 3px var(--accent);z-index:2}
+.timeline-date{font-size:0.72rem;font-weight:700;color:var(--accent-dark);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px}
+.timeline-card{background:var(--card-bg);border-radius:14px;padding:24px;border:1px solid var(--border);box-shadow:var(--shadow);transition:transform 0.3s ease,box-shadow 0.3s ease}
+.timeline-card:hover{transform:translateX(4px);box-shadow:var(--shadow-lg)}
+.timeline-card-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px}
+.timeline-card-img{width:72px;height:72px;border-radius:12px;object-fit:cover;flex-shrink:0}
+.timeline-card h3{font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:2px}
+.timeline-card .role{font-size:0.82rem;color:var(--text-light);margin-bottom:12px}
+.timeline-card ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.timeline-card li{font-size:0.8rem;color:var(--text-light);padding-left:16px;position:relative}
+.timeline-card li::before{content:'›';position:absolute;left:0;color:var(--accent-dark);font-weight:700}
+
+/* ===== Coming Soon ===== */
+.coming-soon{text-align:center;padding:80px 24px;background:linear-gradient(135deg,rgba(232,183,48,0.05),rgba(124,92,191,0.05));border-radius:24px;margin-top:48px}
+.coming-soon-icon{font-size:3rem;margin-bottom:16px}
+.coming-soon h3{font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:8px}
+.coming-soon p{font-size:0.85rem;color:var(--text-lighter)}
+
+/* ===== Contact ===== */
+.contact-grid{display:flex;gap:24px;flex-wrap:wrap;margin-top:48px}
+.contact-item{flex:1;min-width:200px;background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center;box-shadow:var(--shadow);transition:transform 0.3s ease;text-decoration:none;color:inherit;display:block}
+.contact-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.contact-item .ci-icon{font-size:1.8rem;margin-bottom:10px}
+.contact-item .ci-label{font-size:0.72rem;font-weight:700;color:var(--text-lighter);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px}
+.contact-item .ci-value{font-size:0.9rem;color:var(--text);font-weight:500}
+
+/* ===== Footer ===== */
+.footer{text-align:center;padding:40px 24px;border-top:1px solid var(--border);color:var(--text-lighter);font-size:0.78rem}
+.footer p+p{margin-top:4px}
+.footer a{color:var(--accent-dark);text-decoration:none}
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+  .section{padding:60px 20px}
+  .section-title{font-size:1.6rem}
+  .hook-board{grid-template-columns:1fr;gap:36px}
+  .hero h1{font-size:2.4rem}
+  .hero-stats{gap:20px}
+  .timeline{padding-left:32px}
+  .timeline-item::before{left:-32px}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav">
+  <span class="nav-brand">SHEN JINGYI</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero pegboard">
+  <div class="hero-tag"><span class="dot"></span> Open to opportunities</div>
+  <h1>用<em>心</em>做招聘<br>用<em>工具</em>提效率</h1>
+  <p class="hero-desc">2027届HR新人 · 游戏行业招聘实践者 · AI工具深度用户<br>相信好的HR不止会筛简历，更懂业务、能建流程、善用技术</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">44</div><div class="hero-stat-label">累计入职</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">5</div><div class="hero-stat-label">Offer 阶段</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">10+</div><div class="hero-stat-label">竞赛奖项</div></div>
+  </div>
+  <div class="hero-scroll"><span>往下看</span><span class="arrow">↓</span></div>
+</section>
+
+<!-- About -->
+<section class="section" id="about">
+  <div class="section-label">About Me</div>
+  <h2 class="section-title">从校园到网易，每一步都算数</h2>
+  <p class="section-sub">湖南师范大学会展经济与管理专业，预备党员。两份HR实习 + 多个创业项目 = 一个正在生长的HR。</p>
+  
+  <div class="about-grid">
+    <div class="about-text">
+      <p>我是<strong>沈婧怡</strong>，2027届本科生，目前在<strong>网易游戏</strong>担任HR实习生，负责美术、策划、程序、测开等多岗位全流程招聘。</p>
+      <p style="margin-top:16px">在此之前，我在<strong>英富曼（上海）</strong>独立完成44名实习生招聘，到岗率90%；在校期间作为创新创业论坛负责人组织7场大型竞赛，统筹2000+人次。</p>
+      <p style="margin-top:16px">我相信<strong>AI不会取代HR，但会用AI的HR会取代不会用的</strong>。日常使用Claude + OpenClaw搭建评估工作流，深度参与AI寻访平台共建。</p>
+      <div class="skills-cloud">
+        <span class="skill-tag highlight">招聘全流程</span>
+        <span class="skill-tag">AI工具链</span>
+        <span class="skill-tag">数据分析</span>
+        <span class="skill-tag">活动统筹</span>
+        <span class="skill-tag">Office全家桶</span>
+        <span class="skill-tag">PS / PR / 剪映</span>
+        <span class="skill-tag">海报设计</span>
+        <span class="skill-tag">短视频剪辑</span>
+      </div>
+    </div>
+    <div class="about-img">
+      <div class="about-img-content">
+        <div class="school">🏛️ 湖南师范大学</div>
+        <div class="degree">会展经济与管理 · 2027届</div>
+        <span class="badge">211</span>
+        <span class="badge">预备党员</span>
+        <span class="badge">综合成绩前列</span>
+        <div style="margin-top:20px;font-size:0.75rem;opacity:0.7">
+          📍长沙 · 2023.09 - 2027.07<br>
+          主修：人力资源 · 公共关系学 · 会展策划
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="skills-cloud" style="margin-top:32px;justify-content:center">
+    <span class="skill-tag">英语四级</span>
+    <span class="skill-tag">计算机二级</span>
+    <span class="skill-tag">导游资格证</span>
+  </div>
+</section>
+
+<!-- Projects -->
+<section class="section" id="projects" style="background:linear-gradient(180deg,transparent 0%,rgba(232,183,48,0.03) 50%,transparent 100%)">
+  <div class="section-label">Selected Projects</div>
+  <h2 class="section-title">项目与实践</h2>
+  <p class="section-sub">不是纸上谈兵——每个项目都有真实成果和数据支撑</p>
+
+  <div class="hook-board">
+    <!-- 白茶助农 -->
+    <div class="hook-card">
+      <div class="card-inner">
+        <img class="card-img" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785490596741_3924_3709ec34004dc6d7b5761e2d7bf2ebee.jpg" alt="白茶助农" loading="lazy">
+        <span class="card-tag tag-green">项目负责人</span>
+        <h3 class="card-title">🍵 白茶助农计划</h3>
+        <p class="card-sub">质心品牌 · 2025.01 - 至今</p>
+        <p class="card-desc">从项目企划、产品设计到供应商对接、上架全流程主导。深入福鼎茶园调研，品牌「质心」获十余家媒体报道及福鼎电视台专访。</p>
+        <div class="card-meta">
+          <span>💰 大创立项 ¥10,000</span>
+          <span>📈 盈利 ¥20,000</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 双创论坛 -->
+    <div class="hook-card">
+      <div class="card-inner">
+        <img class="card-img" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785491327086_9348_62bb3a1366b71cb4b4234c4dd8a98633.jpg" alt="双创论坛" loading="lazy">
+        <span class="card-tag tag-purple">论坛负责人</span>
+        <h3 class="card-title">📋 创新创业论坛</h3>
+        <p class="card-sub">7场大型竞赛 · 2023.07 - 至今</p>
+        <p class="card-desc">组织并主持多场双创讲座与培训，统筹2000+人次服务。独立审核450+份参赛材料，负责活动主持、海报制作、新闻撰写全流程。</p>
+        <div class="card-meta">
+          <span>🎤 7场大赛</span>
+          <span>👥 2000+人次</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Awards -->
+    <div class="hook-card">
+      <div class="card-inner">
+        <div style="height:160px;border-radius:10px;margin-bottom:16px;background:linear-gradient(135deg,#fef3c7,#fde68a);display:flex;align-items:center;justify-content:center;font-size:3rem">🏆</div>
+        <span class="card-tag tag-yellow">10+ 奖项</span>
+        <h3 class="card-title">竞赛获奖</h3>
+        <p class="card-sub">全部作为负责人/答辩人</p>
+        <p class="card-desc">
+          🥈 商业精英挑战赛全国亚军<br>
+          🥇 酒店策划大赛省一等奖<br>
+          🥉 商业精英挑战赛全国二等奖<br>
+          🎖️ 省级大创立项 · 省公益广告大赛<br>
+          🎖️ 校一等奖学金 · 三好学生
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section class="section" id="experience">
+  <div class="section-label">Experience</div>
+  <h2 class="section-title">实习经历</h2>
+  <p class="section-sub">两段HR实习 + 一段文化传媒 = 多维度职场视野</p>
+
+  <div class="timeline">
+    <!-- 网易 -->
+    <div class="timeline-item">
+      <div class="timeline-date">2026.07 — 至今 · 杭州</div>
+      <div class="timeline-card">
+        <div class="timeline-card-header">
+          <img class="timeline-card-img" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785493569427_8715_b2e1d5f172fd18a2adb10f9408f9a686.jpg" alt="网易" loading="lazy">
+          <div>
+            <h3>🎮 网易游戏</h3>
+            <span class="role">HR 实习生</span>
+          </div>
+        </div>
+        <ul>
+          <li>负责美术/策划/程序/测开多岗位全流程招聘</li>
+          <li>月内250+电话初筛，135+推荐业务，5人至Offer，16人管道活跃</li>
+          <li>深度参与AI寻访平台共建，输出需求文档与测试反馈</li>
+          <li>搭建Claude+OpenClaw评估工作流，实现推荐语自动化</li>
+          <li>参与校招活动组织与伯乐内推执行</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 英富曼 -->
+    <div class="timeline-item">
+      <div class="timeline-date">2026.03 — 2026.07 · 上海</div>
+      <div class="timeline-card">
+        <div class="timeline-card-header">
+          <img class="timeline-card-img" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785493402919_4156_fdf3304d4313e34f83463b048d085e8a.jpg" alt="英富曼" loading="lazy">
+          <div>
+            <h3>📊 英富曼企业管理（上海）</h3>
+            <span class="role">HR 实习生</span>
+          </div>
+        </div>
+        <ul>
+          <li>独立负责多城市全流程实习生招聘，44人入职，到岗率90%</li>
+          <li>周均面试25场，二面通过率60%</li>
+          <li>统筹宁波两所高校校招项目，覆盖学生300+人</li>
+          <li>主导入职/离职全流程：合同签署、证明开具、档案数字化</li>
+          <li>搭建标准化面试话术库，生成招聘周报与月报</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 龙娱 -->
+    <div class="timeline-item">
+      <div class="timeline-date">2025.07 — 2025.09 · 温州</div>
+      <div class="timeline-card">
+        <div class="timeline-card-header">
+          <img class="timeline-card-img" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785492986672_4066_02024568298722b8af93c7c75d01124e.jpg" alt="龙娱" loading="lazy">
+          <div>
+            <h3>🎤 温州龙娱文化传媒</h3>
+            <span class="role">项目部实习生</span>
+          </div>
+        </div>
+        <ul>
+          <li>大型演唱会现场执行，对接安保团队完成人员动线协调</li>
+          <li>独立制作演出宣传图、电子歌词本等宣发物料</li>
+          <li>运营抖音粉丝社群，解答演唱会咨询100+条</li>
+          <li>协助艺人新媒体宣发，剪辑短视频3条</li>
+          <li>跟踪曝光数据并完成统计分析</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Blog -->
+<section class="section" id="blog">
+  <div class="section-label">Notes</div>
+  <h2 class="section-title">想法与记录</h2>
+  <p class="section-sub">关于HR、AI与游戏行业的碎片思考</p>
+  <div class="coming-soon">
+    <div class="coming-soon-icon">✍️</div>
+    <h3>正在酝酿中</h3>
+    <p>一些关于招聘、AI 工具和职场成长的思考，很快会在这里出现</p>
+  </div>
+</section>
+
+<!-- Life -->
+<section class="section" id="life" style="background:linear-gradient(180deg,transparent 0%,rgba(124,92,191,0.03) 50%,transparent 100%)">
+  <div class="section-label">Life</div>
+  <h2 class="section-title">生活切片</h2>
+  <p class="section-sub">工作之外，还有一个爱探索、爱记录的我</p>
+  <div class="coming-soon">
+    <div class="coming-soon-icon">📷</div>
+    <h3>照片墙整理中</h3>
+    <p>旅行、美食、演唱会、日常碎片——正在收集中</p>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section" id="contact">
+  <div class="section-label">Get in Touch</div>
+  <h2 class="section-title">联系方式</h2>
+  <p class="section-sub">欢迎交流，不管是招聘合作还是单纯聊聊</p>
+  <div class="contact-grid">
+    <a href="mailto:3061006817@qq.com" class="contact-item">
+      <div class="ci-icon">📧</div>
+      <div class="ci-label">Email</div>
+      <div class="ci-value">3061006817@qq.com</div>
+    </a>
+    <div class="contact-item">
+      <div class="ci-icon">📱</div>
+      <div class="ci-label">Phone</div>
+      <div class="ci-value">18257782205</div>
+    </div>
+    <div class="contact-item">
+      <div class="ci-icon">📍</div>
+      <div class="ci-label">Location</div>
+      <div class="ci-value">杭州</div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>© 2026 沈婧怡 · 用心做招聘，用工具提效率</p>
+  <p>Also check → <a href="https://lulu050713.github.io/hr-dashboard/">HR Operations Dashboard</a></p>
+</footer>
+
+<script>
+// Smooth scroll + nav highlight
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+  });
+});
+
+// Fade-in on scroll
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}});
+},{threshold:0.1});
+
+document.querySelectorAll('.hook-card,.timeline-item,.about-grid,.contact-item,.coming-soon').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(24px)';
+  el.style.transition='opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
