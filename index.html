@@ -141,6 +141,17 @@ body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans
 .footer p+p{margin-top:4px}
 .footer a{color:var(--accent);text-decoration:none}
 
+/* ===== Scroll Progress Bar ===== */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#8b5cf6,#6366f1);width:0%;z-index:999;transition:none;border-radius:0 2px 2px 0}
+
+/* ===== Pegboard Sway ===== */
+.hook-card:hover .card-inner{animation:sway 2s ease-in-out infinite;transform-origin:top center}
+@keyframes sway{0%,100%{transform:rotate(-0.8deg) translateY(-3px)}50%{transform:rotate(0.8deg) translateY(-3px)}}
+
+/* ===== Timeline Dot Glow ===== */
+.timeline-item::before{transition:transform 0.3s ease,box-shadow 0.3s ease,background 0.3s ease}
+.timeline-item.dot-near::before{transform:scale(1.6);box-shadow:0 0 0 6px rgba(139,92,246,0.15),0 0 20px rgba(139,92,246,0.3);background:var(--accent)}
+
 /* ===== Responsive ===== */
 @media(max-width:768px){
   .section{padding:60px 20px}
@@ -154,6 +165,7 @@ body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans
 </style>
 </head>
 <body>
+<div class="scroll-progress" id="scroll-progress"></div>
 
 <!-- Nav -->
 <nav class="nav">
@@ -514,6 +526,34 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
       glow.style.opacity='1';
     });
     hero.addEventListener('mouseleave',function(){glow.style.opacity='0';});
+  }
+
+  // Scroll progress bar
+  var progressBar=document.getElementById('scroll-progress');
+  if(progressBar){
+    window.addEventListener('scroll',function(){
+      var h=document.documentElement.scrollHeight-window.innerHeight;
+      var pct=h>0?(window.scrollY/h)*100:0;
+      progressBar.style.width=pct+'%';
+    });
+  }
+
+  // Timeline dot proximity glow
+  var timelineItems=document.querySelectorAll('.timeline-item');
+  if(timelineItems.length){
+    document.addEventListener('mousemove',function(e){
+      timelineItems.forEach(function(item){
+        var dot=item.getBoundingClientRect();
+        var dotX=dot.left;
+        var dotY=dot.top+8;
+        var dist=Math.sqrt(Math.pow(e.clientX-dotX,2)+Math.pow(e.clientY-dotY,2));
+        if(dist<80){
+          item.classList.add('dot-near');
+        }else{
+          item.classList.remove('dot-near');
+        }
+      });
+    });
   }
 }
 </script>
