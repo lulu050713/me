@@ -4,58 +4,64 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>沈婧怡 · HR & 创造者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ===== Reset & Base ===== */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;font-size:16px}
-body{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#3d3929;background:#faf5ed;line-height:1.7;overflow-x:hidden}
-::selection{background:#e8b730;color:#3d3929}
+body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#3d3929;background:#faf5ed;line-height:1.7;overflow-x:hidden}
+::selection{background:#8b5cf6;color:#fff}
 
 /* ===== Colors ===== */
 :root{
   --cream:#faf5ed;--warm-white:#fffaf2;--card-bg:#fff;
   --text:#3d3929;--text-light:#7a7568;--text-lighter:#b0a99a;
-  --accent:#e8b730;--accent-dark:#c99a20;
-  --blue:#5674b9;--purple:#7c5cbf;--green:#5b9a6f;--red:#c4554d;
+  --accent:#8b5cf6;--accent-dark:#7c3aed;--accent-light:#a78bfa;
+  --blue:#6366f1;--purple:#8b5cf6;--green:#5b9a6f;--red:#c4554d;
   --border:#e8e2d4;--shadow:0 2px 12px rgba(0,0,0,0.06);
   --shadow-lg:0 8px 32px rgba(0,0,0,0.10);
+  --font-display:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-body:'Inter','PingFang SC','Microsoft YaHei',sans-serif;
+  --font-mono:'JetBrains Mono','SF Mono',monospace;
 }
 
 /* ===== Pegboard Pattern ===== */
 .pegboard{
   background-color:#faf5ed;
-  background-image:radial-gradient(circle,#ddd6c4 1.2px,transparent 1.2px);
+  background-image:radial-gradient(circle,#d8d4e8 1.2px,transparent 1.2px);
   background-size:24px 24px;
 }
 
 /* ===== Nav ===== */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;mix-blend-mode:difference;color:#fff}
-.nav-brand{font-weight:800;font-size:1rem;letter-spacing:0.04em}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;background:rgba(250,245,237,0.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.nav-brand{font-family:var(--font-display);font-weight:800;font-size:1rem;letter-spacing:0.02em;color:var(--text)}
 .nav-links{display:flex;gap:20px;list-style:none}
-.nav-links a{color:inherit;text-decoration:none;font-size:0.8rem;font-weight:500;opacity:0.7;transition:opacity 0.2s}
-.nav-links a:hover{opacity:1}
+.nav-links a{color:var(--text-light);text-decoration:none;font-size:0.82rem;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent-dark)}
 @media(max-width:640px){.nav-links{display:none}}
 
 /* ===== Section Base ===== */
 .section{padding:80px 24px;max-width:1000px;margin:0 auto}
-.section-label{display:inline-flex;align-items:center;gap:8px;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent-dark);margin-bottom:16px}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent-dark);margin-bottom:16px}
 .section-label::before{content:'';width:20px;height:2px;background:var(--accent)}
-.section-title{font-size:2rem;font-weight:800;margin-bottom:8px;color:var(--text);letter-spacing:-0.02em}
+.section-title{font-family:var(--font-display);font-size:2rem;font-weight:800;margin-bottom:8px;color:var(--text);letter-spacing:-0.02em}
 .section-sub{font-size:0.95rem;color:var(--text-light);margin-bottom:48px;max-width:500px}
 
 /* ===== Hero ===== */
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;padding:120px 24px 80px;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(232,183,48,0.08),transparent 70%);pointer-events:none}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(139,92,246,0.06),transparent 70%);pointer-events:none}
 .hero-tag{display:inline-flex;align-items:center;gap:6px;background:var(--card-bg);border:1px solid var(--border);border-radius:100px;padding:6px 16px;font-size:0.78rem;color:var(--text-light);margin-bottom:28px;box-shadow:var(--shadow)}
 .hero-tag .dot{width:7px;height:7px;border-radius:50%;background:#5b9a6f;animation:pulse-dot 2s infinite}
 @keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.5)}}
-.hero h1{font-size:clamp(2.8rem,7vw,5rem);font-weight:900;letter-spacing:-0.03em;line-height:1.1;margin-bottom:16px;color:var(--text)}
+.hero h1{font-family:var(--font-display);font-size:clamp(2.8rem,7vw,5rem);font-weight:900;letter-spacing:-0.03em;line-height:1.1;margin-bottom:16px;color:var(--text)}
 .hero h1 em{font-style:normal;color:var(--accent-dark);position:relative}
-.hero h1 em::after{content:'';position:absolute;bottom:2px;left:0;right:0;height:8px;background:rgba(232,183,48,0.25);z-index:-1}
+.hero h1 em::after{content:'';position:absolute;bottom:2px;left:0;right:0;height:8px;background:rgba(139,92,246,0.18);z-index:-1}
 .hero-desc{font-size:1.1rem;color:var(--text-light);max-width:460px;margin-bottom:36px;line-height:1.8}
 .hero-stats{display:flex;gap:32px;margin-bottom:40px;flex-wrap:wrap;justify-content:center}
 .hero-stat{text-align:center}
-.hero-stat-num{font-size:1.8rem;font-weight:800;color:var(--text);line-height:1.2}
+.hero-stat-num{font-family:var(--font-mono);font-size:1.8rem;font-weight:800;color:var(--text);line-height:1.2}
 .hero-stat-label{font-size:0.72rem;color:var(--text-lighter);text-transform:uppercase;letter-spacing:0.06em}
 .hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);animation:bounce 2s infinite}
 .hero-scroll span{font-size:0.7rem;color:var(--text-lighter);letter-spacing:0.06em}
@@ -67,7 +73,7 @@ body{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;c
 .hook-card{position:relative;padding-top:28px}
 .hook-card::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:32px;height:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28'%3E%3Cpath d='M10 28V14c0-3 2-6 6-6s6 3 6 6v14' fill='none' stroke='%23999588' stroke-width='2.5'/%3E%3Ccircle cx='14' cy='10' r='1.5' fill='%23999588'/%3E%3Ccircle cx='18' cy='10' r='1.5' fill='%23999588'/%3E%3C/svg%3E") no-repeat center;background-size:contain;z-index:2}
 .hook-card .card-inner{background:var(--card-bg);border-radius:16px;padding:24px;box-shadow:var(--shadow);transition:transform 0.3s ease,box-shadow 0.3s ease;border:1px solid var(--border);position:relative;height:100%}
-.hook-card:hover .card-inner{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.hook-card:hover .card-inner{transform:translateY(-4px);box-shadow:0 12px 32px rgba(139,92,246,0.1)}
 .hook-card .card-img{width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:16px}
 .hook-card .card-tag{display:inline-block;font-size:0.68rem;font-weight:700;padding:3px 10px;border-radius:100px;margin-bottom:10px;letter-spacing:0.04em}
 .tag-yellow{background:#fef3c7;color:#92400e}
@@ -96,8 +102,8 @@ body{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;c
 /* ===== Skills Tags ===== */
 .skills-cloud{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .skill-tag{padding:6px 16px;border-radius:100px;font-size:0.78rem;font-weight:600;border:1px solid var(--border);background:var(--card-bg);color:var(--text-light);transition:all 0.2s}
-.skill-tag:hover{background:var(--accent);border-color:var(--accent);color:var(--text);transform:translateY(-2px);cursor:default}
-.skill-tag.highlight{background:var(--accent);border-color:var(--accent);color:var(--text);font-weight:700}
+.skill-tag:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-2px);cursor:default}
+.skill-tag.highlight{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
 
 /* ===== Experience Timeline ===== */
 .timeline{position:relative;padding-left:40px;margin-top:48px}
@@ -105,9 +111,9 @@ body{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;c
 .timeline-item{position:relative;margin-bottom:48px}
 .timeline-item:last-child{margin-bottom:0}
 .timeline-item::before{content:'';position:absolute;left:-40px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--cream);box-shadow:0 0 0 3px var(--accent);z-index:2}
-.timeline-date{font-size:0.72rem;font-weight:700;color:var(--accent-dark);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px}
+.timeline-date{font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--accent-dark);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px}
 .timeline-card{background:var(--card-bg);border-radius:14px;padding:24px;border:1px solid var(--border);box-shadow:var(--shadow);transition:transform 0.3s ease,box-shadow 0.3s ease}
-.timeline-card:hover{transform:translateX(4px);box-shadow:var(--shadow-lg)}
+.timeline-card:hover{transform:translateX(4px);box-shadow:0 8px 32px rgba(139,92,246,0.08)}
 .timeline-card-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px}
 .timeline-card-img{width:72px;height:72px;border-radius:12px;object-fit:cover;flex-shrink:0}
 .timeline-card h3{font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:2px}
@@ -117,7 +123,7 @@ body{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;c
 .timeline-card li::before{content:'›';position:absolute;left:0;color:var(--accent-dark);font-weight:700}
 
 /* ===== Coming Soon ===== */
-.coming-soon{text-align:center;padding:80px 24px;background:linear-gradient(135deg,rgba(232,183,48,0.05),rgba(124,92,191,0.05));border-radius:24px;margin-top:48px}
+.coming-soon{text-align:center;padding:80px 24px;background:linear-gradient(135deg,rgba(139,92,246,0.04),rgba(99,102,241,0.04));border-radius:24px;margin-top:48px}
 .coming-soon-icon{font-size:3rem;margin-bottom:16px}
 .coming-soon h3{font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:8px}
 .coming-soon p{font-size:0.85rem;color:var(--text-lighter)}
@@ -125,7 +131,7 @@ body{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;c
 /* ===== Contact ===== */
 .contact-grid{display:flex;gap:24px;flex-wrap:wrap;margin-top:48px}
 .contact-item{flex:1;min-width:200px;background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center;box-shadow:var(--shadow);transition:transform 0.3s ease;text-decoration:none;color:inherit;display:block}
-.contact-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.contact-item:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(139,92,246,0.1)}
 .contact-item .ci-icon{font-size:1.8rem;margin-bottom:10px}
 .contact-item .ci-label{font-size:0.72rem;font-weight:700;color:var(--text-lighter);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px}
 .contact-item .ci-value{font-size:0.9rem;color:var(--text);font-weight:500}
@@ -133,7 +139,7 @@ body{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;c
 /* ===== Footer ===== */
 .footer{text-align:center;padding:40px 24px;border-top:1px solid var(--border);color:var(--text-lighter);font-size:0.78rem}
 .footer p+p{margin-top:4px}
-.footer a{color:var(--accent-dark);text-decoration:none}
+.footer a{color:var(--accent);text-decoration:none}
 
 /* ===== Responsive ===== */
 @media(max-width:768px){
@@ -157,6 +163,7 @@ body{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;c
     <li><a href="#projects">Projects</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><a href="https://lulu050713.github.io/hr-dashboard/" target="_blank">Dashboard</a></li>
   </ul>
 </nav>
 
@@ -218,7 +225,7 @@ body{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;c
 </section>
 
 <!-- Projects -->
-<section class="section" id="projects" style="background:linear-gradient(180deg,transparent 0%,rgba(232,183,48,0.03) 50%,transparent 100%)">
+<section class="section" id="projects" style="background:linear-gradient(180deg,transparent 0%,rgba(139,92,246,0.03) 50%,transparent 100%)">
   <div class="section-label">Selected Projects</div>
   <h2 class="section-title">项目与实践</h2>
   <p class="section-sub">不是纸上谈兵——每个项目都有真实成果和数据支撑</p>
@@ -419,6 +426,98 @@ document.querySelectorAll('.hook-card,.timeline-item,.about-grid,.contact-item,.
   el.style.transition='opacity 0.6s ease, transform 0.6s ease';
   observer.observe(el);
 });
+
+// === Creative Micro-Interactions ===
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+
+  // 3D Tilt on cards
+  document.querySelectorAll('.hook-card .card-inner, .timeline-card, .contact-item').forEach(function(card){
+    card.addEventListener('mousemove',function(e){
+      var r=card.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-0.5;
+      var y=(e.clientY-r.top)/r.height-0.5;
+      card.style.transform='perspective(600px) rotateY('+(x*5)+'deg) rotateX('+(-y*5)+'deg) translateY(-3px)';
+    });
+    card.addEventListener('mouseleave',function(){
+      card.style.transform='';
+      card.style.transition='transform 0.4s cubic-bezier(0.23,1,0.32,1)';
+      setTimeout(function(){card.style.transition='transform 0.3s ease, box-shadow 0.3s ease';},400);
+    });
+  });
+
+  // Number count-up
+  var nums=document.querySelectorAll('.hero-stat-num');
+  var numObs=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(!entry.isIntersecting) return;
+      var el=entry.target;
+      numObs.unobserve(el);
+      var text=el.textContent.trim();
+      var match=text.match(/^(\d+)(.*)$/);
+      if(!match) return;
+      var target=parseInt(match[1],10);
+      var suffix=match[2]||'';
+      var start=performance.now();
+      var duration=1000;
+      function step(now){
+        var p=Math.min((now-start)/duration,1);
+        var ease=1-Math.pow(1-p,3);
+        el.textContent=Math.round(target*ease)+suffix;
+        if(p<1) requestAnimationFrame(step);
+      }
+      el.textContent='0'+suffix;
+      requestAnimationFrame(step);
+    });
+  },{threshold:0.5});
+  nums.forEach(function(el){numObs.observe(el);});
+
+  // Elastic press on skill tags
+  document.querySelectorAll('.skill-tag').forEach(function(tag){
+    tag.addEventListener('mousedown',function(){
+      tag.style.transform='scale(0.9)';
+      tag.style.transition='transform 0.1s ease-in';
+    });
+    tag.addEventListener('mouseup',function(){
+      tag.style.transform='scale(1) translateY(-2px)';
+      tag.style.transition='transform 0.4s cubic-bezier(0.34,1.56,0.64,1)';
+    });
+    tag.addEventListener('mouseleave',function(){
+      tag.style.transform='';
+      tag.style.transition='all 0.2s';
+    });
+  });
+
+  // Magnetic effect on nav brand
+  var brand=document.querySelector('.nav-brand');
+  if(brand){
+    brand.addEventListener('mousemove',function(e){
+      var r=brand.getBoundingClientRect();
+      var x=e.clientX-r.left-r.width/2;
+      var y=e.clientY-r.top-r.height/2;
+      brand.style.transform='translate('+(x*0.12)+'px,'+(y*0.2)+'px)';
+    });
+    brand.addEventListener('mouseleave',function(){
+      brand.style.transform='';
+      brand.style.transition='transform 0.3s cubic-bezier(0.23,1,0.32,1)';
+      setTimeout(function(){brand.style.transition='';},300);
+    });
+  }
+
+  // Hero cursor glow
+  var hero=document.querySelector('.hero');
+  if(hero){
+    var glow=document.createElement('div');
+    glow.style.cssText='position:absolute;width:280px;height:280px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(139,92,246,0.07) 0%,transparent 70%);transform:translate(-50%,-50%);opacity:0;transition:opacity 0.3s';
+    hero.appendChild(glow);
+    hero.addEventListener('mousemove',function(e){
+      var r=hero.getBoundingClientRect();
+      glow.style.left=(e.clientX-r.left)+'px';
+      glow.style.top=(e.clientY-r.top)+'px';
+      glow.style.opacity='1';
+    });
+    hero.addEventListener('mouseleave',function(){glow.style.opacity='0';});
+  }
+}
 </script>
 </body>
 </html>
