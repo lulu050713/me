@@ -84,8 +84,9 @@ body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans
 .hook-card .card-title{font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:4px}
 .hook-card .card-sub{font-size:0.8rem;color:var(--text-lighter);margin-bottom:12px}
 .hook-card .card-desc{font-size:0.82rem;color:var(--text-light);line-height:1.7;margin-bottom:16px}
-.hook-card .card-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:0.72rem;color:var(--text-lighter)}
+.hook-card .card-meta{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-dark);font-weight:500}
 .hook-card .card-meta span{display:flex;align-items:center;gap:4px}
+.hook-card .card-meta span::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent-light);flex-shrink:0}
 
 /* ===== About Section ===== */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
@@ -112,8 +113,8 @@ body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans
 .timeline-item:last-child{margin-bottom:0}
 .timeline-item::before{content:'';position:absolute;left:-40px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--cream);box-shadow:0 0 0 3px var(--accent);z-index:2}
 .timeline-date{font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--accent-dark);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px}
-.timeline-card{background:var(--card-bg);border-radius:14px;padding:24px;border:1px solid var(--border);box-shadow:var(--shadow);transition:transform 0.3s ease,box-shadow 0.3s ease}
-.timeline-card:hover{transform:translateX(4px);box-shadow:0 8px 32px rgba(139,92,246,0.08)}
+.timeline-card{background:var(--card-bg);border-radius:14px;padding:24px;border:1px solid var(--border);border-left:3px solid transparent;box-shadow:var(--shadow);transition:transform 0.3s ease,box-shadow 0.3s ease,border-color 0.3s}
+.timeline-card:hover{transform:translateX(4px);box-shadow:0 8px 32px rgba(139,92,246,0.08);border-left-color:var(--accent)}
 .timeline-card-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px}
 .timeline-card-img{width:72px;height:72px;border-radius:12px;object-fit:cover;flex-shrink:0}
 .timeline-card h3{font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:2px}
@@ -123,16 +124,18 @@ body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans
 .timeline-card li::before{content:'›';position:absolute;left:0;color:var(--accent-dark);font-weight:700}
 
 /* ===== Coming Soon ===== */
-.coming-soon{text-align:center;padding:80px 24px;background:linear-gradient(135deg,rgba(139,92,246,0.04),rgba(99,102,241,0.04));border-radius:24px;margin-top:48px}
-.coming-soon-icon{font-size:3rem;margin-bottom:16px}
+.coming-soon{text-align:center;padding:80px 24px;background:linear-gradient(135deg,rgba(139,92,246,0.04),rgba(99,102,241,0.04));border-radius:24px;margin-top:48px;border:1px dashed var(--border)}
+.coming-soon-icon{font-family:var(--font-mono);font-size:1.2rem;font-weight:700;color:var(--accent-light);margin-bottom:12px;letter-spacing:0.1em}
 .coming-soon h3{font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:8px}
 .coming-soon p{font-size:0.85rem;color:var(--text-lighter)}
 
 /* ===== Contact ===== */
 .contact-grid{display:flex;gap:24px;flex-wrap:wrap;margin-top:48px}
-.contact-item{flex:1;min-width:200px;background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center;box-shadow:var(--shadow);transition:transform 0.3s ease;text-decoration:none;color:inherit;display:block}
-.contact-item:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(139,92,246,0.1)}
-.contact-item .ci-icon{font-size:1.8rem;margin-bottom:10px}
+.contact-item{flex:1;min-width:200px;background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center;box-shadow:var(--shadow);transition:transform 0.3s ease,box-shadow 0.3s ease,border-color 0.3s;text-decoration:none;color:inherit;display:block}
+.contact-item:nth-child(1):hover{transform:rotate(-1.5deg) scale(1.02);box-shadow:0 8px 24px rgba(139,92,246,0.1);border-color:var(--accent-light)}
+.contact-item:nth-child(2):hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(139,92,246,0.1);border-color:var(--accent-light)}
+.contact-item:nth-child(3):hover{transform:rotate(1.5deg) scale(1.02);box-shadow:0 8px 24px rgba(139,92,246,0.1);border-color:var(--accent-light)}
+.contact-item .ci-icon{font-family:var(--font-mono);font-size:1.2rem;font-weight:700;width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;border-radius:12px;background:linear-gradient(135deg,#ede9fe,#f5f3ff);color:var(--accent-dark)}
 .contact-item .ci-label{font-size:0.72rem;font-weight:700;color:var(--text-lighter);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px}
 .contact-item .ci-value{font-size:0.9rem;color:var(--text);font-weight:500}
 
@@ -219,13 +222,13 @@ body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans
     </div>
     <div class="about-img">
       <div class="about-img-content">
-        <div class="school">🏛️ 湖南师范大学</div>
+        <div class="school">湖南师范大学</div>
         <div class="degree">会展经济与管理 · 2027届</div>
         <span class="badge">211</span>
         <span class="badge">预备党员</span>
         <span class="badge">综合成绩前列</span>
         <div style="margin-top:20px;font-size:0.75rem;opacity:0.7">
-          📍长沙 · 2023.09 - 2027.07<br>
+          长沙 · 2023.09 - 2027.07<br>
           主修：人力资源 · 公共关系学 · 会展策划
         </div>
       </div>
@@ -246,12 +249,12 @@ body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans
       <div class="card-inner">
         <img class="card-img" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785490596741_3924_3709ec34004dc6d7b5761e2d7bf2ebee.jpg" alt="白茶助农" loading="lazy">
         <span class="card-tag tag-green">项目负责人</span>
-        <h3 class="card-title">🍵 白茶助农计划</h3>
+        <h3 class="card-title">白茶助农计划</h3>
         <p class="card-sub">质心品牌 · 2025.01 - 至今</p>
         <p class="card-desc">从项目企划、产品设计到供应商对接、上架全流程主导。深入福鼎茶园调研，品牌「质心」获十余家媒体报道及福鼎电视台专访。</p>
         <div class="card-meta">
-          <span>💰 大创立项 ¥10,000</span>
-          <span>📈 盈利 ¥20,000</span>
+          <span>大创立项 ¥10,000</span>
+          <span>盈利 ¥20,000</span>
         </div>
       </div>
     </div>
@@ -261,12 +264,12 @@ body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans
       <div class="card-inner">
         <img class="card-img" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785491327086_9348_62bb3a1366b71cb4b4234c4dd8a98633.jpg" alt="双创论坛" loading="lazy">
         <span class="card-tag tag-purple">论坛负责人</span>
-        <h3 class="card-title">📋 创新创业论坛</h3>
+        <h3 class="card-title">创新创业论坛</h3>
         <p class="card-sub">7场大型竞赛 · 2023.07 - 至今</p>
         <p class="card-desc">组织并主持多场双创讲座与培训，统筹2000+人次服务。独立审核450+份参赛材料，负责活动主持、海报制作、新闻撰写全流程。</p>
         <div class="card-meta">
-          <span>🎤 7场大赛</span>
-          <span>👥 2000+人次</span>
+          <span>7场大赛</span>
+          <span>2000+人次</span>
         </div>
       </div>
     </div>
@@ -274,16 +277,16 @@ body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans
     <!-- Awards -->
     <div class="hook-card">
       <div class="card-inner">
-        <div style="height:160px;border-radius:10px;margin-bottom:16px;background:linear-gradient(135deg,#fef3c7,#fde68a);display:flex;align-items:center;justify-content:center;font-size:3rem">🏆</div>
-        <span class="card-tag tag-yellow">10+ 奖项</span>
+        <div style="height:160px;border-radius:10px;margin-bottom:16px;background:linear-gradient(135deg,#ede9fe,#ddd6fe);display:flex;align-items:center;justify-content:center"><span style="font-family:var(--font-display);font-size:2.4rem;font-weight:900;color:var(--accent-dark)">10+</span></div>
+        <span class="card-tag tag-yellow">竞赛奖项</span>
         <h3 class="card-title">竞赛获奖</h3>
         <p class="card-sub">全部作为负责人/答辩人</p>
         <p class="card-desc">
-          🥈 商业精英挑战赛全国亚军<br>
-          🥇 酒店策划大赛省一等奖<br>
-          🥉 商业精英挑战赛全国二等奖<br>
-          🎖️ 省级大创立项 · 省公益广告大赛<br>
-          🎖️ 校一等奖学金 · 三好学生
+          商业精英挑战赛全国亚军<br>
+          酒店策划大赛省一等奖<br>
+          商业精英挑战赛全国二等奖<br>
+          省级大创立项 · 省公益广告大赛<br>
+          校一等奖学金 · 三好学生
         </p>
       </div>
     </div>
@@ -304,7 +307,7 @@ body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans
         <div class="timeline-card-header">
           <img class="timeline-card-img" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785493569427_8715_b2e1d5f172fd18a2adb10f9408f9a686.jpg" alt="网易" loading="lazy">
           <div>
-            <h3>🎮 网易游戏</h3>
+            <h3>网易游戏</h3>
             <span class="role">HR 实习生</span>
           </div>
         </div>
@@ -325,7 +328,7 @@ body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans
         <div class="timeline-card-header">
           <img class="timeline-card-img" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785493402919_4156_fdf3304d4313e34f83463b048d085e8a.jpg" alt="英富曼" loading="lazy">
           <div>
-            <h3>📊 英富曼企业管理（上海）</h3>
+            <h3>英富曼企业管理（上海）</h3>
             <span class="role">HR 实习生</span>
           </div>
         </div>
@@ -346,7 +349,7 @@ body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans
         <div class="timeline-card-header">
           <img class="timeline-card-img" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785492986672_4066_02024568298722b8af93c7c75d01124e.jpg" alt="龙娱" loading="lazy">
           <div>
-            <h3>🎤 温州龙娱文化传媒</h3>
+            <h3>温州龙娱文化传媒</h3>
             <span class="role">项目部实习生</span>
           </div>
         </div>
@@ -368,7 +371,7 @@ body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans
   <h2 class="section-title">想法与记录</h2>
   <p class="section-sub">关于HR、AI与游戏行业的碎片思考</p>
   <div class="coming-soon">
-    <div class="coming-soon-icon">✍️</div>
+    <div class="coming-soon-icon">// TODO</div>
     <h3>正在酝酿中</h3>
     <p>一些关于招聘、AI 工具和职场成长的思考，很快会在这里出现</p>
   </div>
@@ -380,7 +383,7 @@ body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans
   <h2 class="section-title">生活切片</h2>
   <p class="section-sub">工作之外，还有一个爱探索、爱记录的我</p>
   <div class="coming-soon">
-    <div class="coming-soon-icon">📷</div>
+    <div class="coming-soon-icon">[ ... ]</div>
     <h3>照片墙整理中</h3>
     <p>旅行、美食、演唱会、日常碎片——正在收集中</p>
   </div>
@@ -393,17 +396,17 @@ body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans
   <p class="section-sub">欢迎交流，不管是招聘合作还是单纯聊聊</p>
   <div class="contact-grid">
     <a href="mailto:3061006817@qq.com" class="contact-item">
-      <div class="ci-icon">📧</div>
+      <div class="ci-icon">@</div>
       <div class="ci-label">Email</div>
       <div class="ci-value">3061006817@qq.com</div>
     </a>
     <div class="contact-item">
-      <div class="ci-icon">📱</div>
+      <div class="ci-icon">T</div>
       <div class="ci-label">Phone</div>
       <div class="ci-value">18257782205</div>
     </div>
     <div class="contact-item">
-      <div class="ci-icon">📍</div>
+      <div class="ci-icon">&bull;</div>
       <div class="ci-label">Location</div>
       <div class="ci-value">杭州</div>
     </div>
