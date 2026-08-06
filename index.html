@@ -6,312 +6,419 @@
 <title>沈婧怡 · HR & 创造者</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* ===== Reset & Base ===== */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;font-size:16px}
-body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#3d3929;background:#faf5ed;line-height:1.7;overflow-x:hidden}
-::selection{background:#8b5cf6;color:#fff}
+body{
+  font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+  color:var(--text);line-height:1.8;overflow-x:hidden;
+  background:var(--bg-cream);
+}
+::selection{background:var(--accent);color:#fff}
+img{max-width:100%;display:block}
 
-/* ===== Colors ===== */
 :root{
-  --cream:#faf5ed;--warm-white:#fffaf2;--card-bg:#fff;
-  --text:#3d3929;--text-light:#7a7568;--text-lighter:#b0a99a;
-  --accent:#8b5cf6;--accent-dark:#7c3aed;--accent-light:#a78bfa;
-  --blue:#6366f1;--purple:#8b5cf6;--green:#5b9a6f;--red:#c4554d;
-  --border:#e8e2d4;--shadow:0 2px 12px rgba(0,0,0,0.06);
-  --shadow-lg:0 8px 32px rgba(0,0,0,0.10);
-  --font-display:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  --bg-cream:#f5f0e8;
+  --bg-warm:#ede4d3;
+  --bg-cool:#e8ecf0;
+  --bg-dark:#2c2c2c;
+  --bg-white:#fafaf9;
+  --text:#1a1a1a;
+  --text-secondary:#6b6b6b;
+  --text-tertiary:#999;
+  --accent:#d44b3c;
+  --accent-hover:#b83a2d;
+  --border:rgba(0,0,0,0.06);
+  --shadow:0 2px 12px rgba(0,0,0,0.04);
+  --ease:cubic-bezier(0.25,0.1,0.25,1);
+  --font-display:'Playfair Display',Georgia,'Songti SC',serif;
   --font-body:'Inter','PingFang SC','Microsoft YaHei',sans-serif;
   --font-mono:'JetBrains Mono','SF Mono',monospace;
 }
 
-/* ===== Pegboard Pattern ===== */
-.pegboard{
-  background-color:#faf5ed;
-  background-image:radial-gradient(circle,#d8d4e8 1.2px,transparent 1.2px);
-  background-size:24px 24px;
-}
+/* === Scroll Progress === */
+.scroll-progress{position:fixed;top:0;left:0;height:2px;background:var(--accent);width:0%;z-index:9999}
 
-/* ===== Nav ===== */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;background:rgba(250,245,237,0.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,0.04)}
-.nav-brand{font-family:var(--font-display);font-weight:800;font-size:1rem;letter-spacing:0.02em;color:var(--text)}
-.nav-links{display:flex;gap:20px;list-style:none}
-.nav-links a{color:var(--text-light);text-decoration:none;font-size:0.82rem;font-weight:500;transition:color 0.2s}
-.nav-links a:hover{color:var(--accent-dark)}
-@media(max-width:640px){.nav-links{display:none}}
+/* === Nav === */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 40px;display:flex;justify-content:space-between;align-items:center;background:rgba(245,240,232,0.9);backdrop-filter:blur(8px);transition:background 0.4s var(--ease),box-shadow 0.4s var(--ease)}
+.nav.scrolled{background:rgba(245,240,232,0.95);box-shadow:0 1px 0 rgba(0,0,0,0.04)}
+.nav-brand{font-family:var(--font-mono);font-size:0.65rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--text);transition:color 0.3s}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:0.8rem;font-weight:400;position:relative;padding-bottom:2px;transition:color 0.3s var(--ease)}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:currentColor;transition:width 0.4s var(--ease)}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.nav-links a[target="_blank"]:hover{color:#6366f1}
+.nav-links a[target="_blank"]:hover::after{background:#6366f1}
+@media(max-width:768px){.nav{padding:16px 24px}.nav-links{display:none}}
 
-/* ===== Section Base ===== */
-.section{padding:80px 24px;max-width:1000px;margin:0 auto}
-.section-label{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent-dark);margin-bottom:16px}
-.section-label::before{content:'';width:20px;height:2px;background:var(--accent)}
-.section-title{font-family:var(--font-display);font-size:2rem;font-weight:800;margin-bottom:8px;color:var(--text);letter-spacing:-0.02em}
-.section-sub{font-size:0.95rem;color:var(--text-light);margin-bottom:48px;max-width:500px}
+/* === Section Backgrounds === */
+.hero{background:var(--bg-cream)}
+.rotate-section{background:var(--bg-cream)}
+.marquee-bar{background:var(--bg-cream)}
+.sec-about{background:var(--bg-white)}
+.sec-stats{background:var(--bg-cream)}
+.sec-projects{background:var(--bg-warm)}
+.sec-experience{background:var(--bg-white)}
+.sec-notes{background:var(--bg-cool)}
+.sec-life{background:var(--bg-cream)}
+.sec-contact{background:var(--bg-dark)}
+.footer{background:var(--bg-dark)}
 
-/* ===== Hero ===== */
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;padding:120px 24px 80px;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(139,92,246,0.06),transparent 70%);pointer-events:none}
-.hero-tag{display:inline-flex;align-items:center;gap:6px;background:var(--card-bg);border:1px solid var(--border);border-radius:100px;padding:6px 16px;font-size:0.78rem;color:var(--text-light);margin-bottom:28px;box-shadow:var(--shadow)}
-.hero-tag .dot{width:7px;height:7px;border-radius:50%;background:#5b9a6f;animation:pulse-dot 2s infinite}
-@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.5)}}
-.hero h1{font-family:var(--font-display);font-size:clamp(2.8rem,7vw,5rem);font-weight:900;letter-spacing:-0.03em;line-height:1.1;margin-bottom:16px;color:var(--text)}
-.hero h1 em{font-style:normal;color:var(--accent-dark);position:relative}
-.hero h1 em::after{content:'';position:absolute;bottom:2px;left:0;right:0;height:8px;background:rgba(139,92,246,0.18);z-index:-1}
-.hero-desc{font-size:1.1rem;color:var(--text-light);max-width:460px;margin-bottom:36px;line-height:1.8}
-.hero-stats{display:flex;gap:32px;margin-bottom:40px;flex-wrap:wrap;justify-content:center}
-.hero-stat{text-align:center}
-.hero-stat-num{font-family:var(--font-mono);font-size:1.8rem;font-weight:800;color:var(--text);line-height:1.2}
-.hero-stat-label{font-size:0.72rem;color:var(--text-lighter);text-transform:uppercase;letter-spacing:0.06em}
-.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);animation:bounce 2s infinite}
-.hero-scroll span{font-size:0.7rem;color:var(--text-lighter);letter-spacing:0.06em}
-.hero-scroll .arrow{display:block;text-align:center;font-size:0.9rem;margin-top:4px}
-@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+/* === Section System === */
+.section{padding:120px 40px}
+.section-inner{max-width:1000px;margin:0 auto}
+.section-label{font-family:var(--font-mono);font-size:0.65rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:12px}
+.section-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--text);margin-bottom:16px;letter-spacing:-0.01em;line-height:1.2}
+.section-divider{width:60px;height:1px;background:rgba(0,0,0,0.12);margin-bottom:48px}
 
-/* ===== Hanging Card System ===== */
-.hook-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px 24px;margin-top:48px}
-.hook-card{position:relative;padding-top:28px}
-.hook-card::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:32px;height:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28'%3E%3Cpath d='M10 28V14c0-3 2-6 6-6s6 3 6 6v14' fill='none' stroke='%23999588' stroke-width='2.5'/%3E%3Ccircle cx='14' cy='10' r='1.5' fill='%23999588'/%3E%3Ccircle cx='18' cy='10' r='1.5' fill='%23999588'/%3E%3C/svg%3E") no-repeat center;background-size:contain;z-index:2}
-.hook-card .card-inner{background:var(--card-bg);border-radius:16px;padding:24px;box-shadow:var(--shadow);transition:transform 0.3s ease,box-shadow 0.3s ease;border:1px solid var(--border);position:relative;height:100%}
-.hook-card:hover .card-inner{transform:translateY(-4px);box-shadow:0 12px 32px rgba(139,92,246,0.1)}
-.hook-card .card-img{width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:16px}
-.hook-card .card-tag{display:inline-block;font-size:0.68rem;font-weight:700;padding:3px 10px;border-radius:100px;margin-bottom:10px;letter-spacing:0.04em}
-.tag-yellow{background:#fef3c7;color:#92400e}
-.tag-blue{background:#dbeafe;color:#1e40af}
-.tag-purple{background:#ede9fe;color:#6d28d9}
-.tag-green{background:#d1fae5;color:#065f46}
-.tag-red{background:#fee2e2;color:#991b1b}
-.hook-card .card-title{font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:4px}
-.hook-card .card-sub{font-size:0.8rem;color:var(--text-lighter);margin-bottom:12px}
-.hook-card .card-desc{font-size:0.82rem;color:var(--text-light);line-height:1.7;margin-bottom:16px}
-.hook-card .card-meta{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-dark);font-weight:500}
-.hook-card .card-meta span{display:flex;align-items:center;gap:4px}
-.hook-card .card-meta span::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent-light);flex-shrink:0}
+/* === Reveal System === */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.8s var(--ease),transform 0.8s var(--ease)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.stagger-1{transition-delay:0.1s}
+.stagger-2{transition-delay:0.2s}
+.stagger-3{transition-delay:0.3s}
+.stagger-4{transition-delay:0.4s}
+.stagger-5{transition-delay:0.5s}
 
-/* ===== About Section ===== */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.about-text{font-size:0.95rem;color:var(--text-light);line-height:1.9}
-.about-text strong{color:var(--text)}
-.about-img{border-radius:24px;aspect-ratio:3/4;display:flex;align-items:flex-end;justify-content:center;position:relative;overflow:hidden;box-shadow:var(--shadow-lg);background:url('图片/湖南师范.jpg') center/cover no-repeat}
-.about-img-content{text-align:center;color:#fff;padding:32px;z-index:1;width:100%;background:linear-gradient(to top,rgba(30,27,75,0.8) 0%,rgba(30,27,75,0.4) 60%,transparent 100%);border-radius:0 0 24px 24px}
-.about-img-content .school{font-size:1.4rem;font-weight:800;margin-bottom:4px}
-.about-img-content .degree{font-size:0.9rem;opacity:0.85;margin-bottom:16px}
-.about-img-content .badge{display:inline-block;background:rgba(255,255,255,0.2);padding:4px 14px;border-radius:100px;font-size:0.75rem;font-weight:600;margin:2px}
-.about-img::after{content:'';position:absolute;inset:0;background:none}
-@media(max-width:768px){.about-grid{grid-template-columns:1fr}}
+/* === Hero === */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 40px 80px;position:relative;overflow:hidden}
+.hero-content{position:relative;z-index:1}
+.hero-top{font-family:var(--font-mono);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:48px;animation:heroReveal 0.6s 0s var(--ease) both}
+.hero-title-line{display:block;font-family:var(--font-display);font-size:clamp(3.5rem,8vw,7rem);font-weight:800;line-height:1.05;letter-spacing:-0.02em;color:var(--text)}
+.hero-title-line:nth-child(1){animation:heroReveal 0.8s 0.2s var(--ease) both}
+.hero-title-line:nth-child(2){animation:heroReveal 0.8s 0.4s var(--ease) both}
+.hero-title-line em{font-style:italic;font-weight:500}
+.hero-subtitle{font-size:1rem;color:var(--text-secondary);margin-top:32px;font-weight:300;animation:heroReveal 0.8s 0.7s var(--ease) both}
+.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:0.65rem;letter-spacing:0.1em;color:var(--text-tertiary);animation:heroReveal 0.8s 0.9s var(--ease) both}
+@keyframes heroReveal{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
 
-/* ===== Skills Tags ===== */
-.skills-cloud{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-items:flex-start}
-.skill-tag{padding:6px 16px;border-radius:100px;font-size:0.78rem;font-weight:600;border:1px solid var(--border);background:var(--card-bg);color:var(--text-light);transition:all 0.2s}
-.skill-tag:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-2px);cursor:default}
-.skill-tag.highlight{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+/* === Rotating Words === */
+.rotate-section{padding:120px 40px;text-align:center;border-top:1px solid var(--border)}
+.rotate-inner{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.rotate-prefix{font-family:var(--font-mono);font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:16px}
+.rotate-stack{position:relative;height:1.3em;overflow:hidden;width:100%}
+.rotate-word{position:absolute;top:0;left:0;right:0;font-family:var(--font-display);font-size:clamp(2.5rem,6vw,5rem);font-weight:700;line-height:1.2;color:var(--text);white-space:nowrap;text-align:center;opacity:0;transform:translateY(100%);transition:opacity 0.6s var(--ease),transform 0.6s var(--ease);pointer-events:none}
+.rotate-word.active{opacity:1;transform:translateY(0);pointer-events:auto}
+.rotate-word.exit{opacity:0;transform:translateY(-100%)}
 
-/* ===== Experience Timeline ===== */
-.timeline{position:relative;padding-left:40px;margin-top:48px}
-.timeline::before{content:'';position:absolute;left:16px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--border),var(--border));border-radius:1px}
-.timeline-item{position:relative;margin-bottom:48px}
-.timeline-item:last-child{margin-bottom:0}
-.timeline-item::before{content:'';position:absolute;left:-40px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--cream);box-shadow:0 0 0 3px var(--accent);z-index:2}
-.timeline-date{font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--accent-dark);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px}
-.timeline-card{background:var(--card-bg);border-radius:14px;padding:24px;border:1px solid var(--border);border-left:3px solid transparent;box-shadow:var(--shadow);transition:transform 0.3s ease,box-shadow 0.3s ease,border-color 0.3s}
-.timeline-card:hover{transform:translateX(4px);box-shadow:0 8px 32px rgba(139,92,246,0.08);border-left-color:var(--accent)}
-.timeline-card-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px}
-.timeline-card-img{width:72px;height:72px;border-radius:12px;object-fit:cover;flex-shrink:0}
-.timeline-card h3{font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:2px}
-.timeline-card .role{font-size:0.82rem;color:var(--text-light);margin-bottom:12px}
-.timeline-card ul{list-style:none;display:flex;flex-direction:column;gap:6px}
-.timeline-card li{font-size:0.8rem;color:var(--text-light);padding-left:16px;position:relative}
-.timeline-card li::before{content:'›';position:absolute;left:0;color:var(--accent-dark);font-weight:700}
+/* === Marquee === */
+.marquee-bar{width:100%;overflow:hidden;padding:16px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.marquee-track{display:flex;animation:marquee 30s linear infinite;white-space:nowrap}
+.marquee-track span{font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-secondary);padding-right:3em;flex-shrink:0}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-33.333%)}}
+.marquee-bar:hover .marquee-track{animation-play-state:paused}
 
-/* ===== Coming Soon ===== */
-.coming-soon{text-align:center;padding:80px 24px;background:linear-gradient(135deg,rgba(139,92,246,0.04),rgba(99,102,241,0.04));border-radius:24px;margin-top:48px;border:1px dashed var(--border)}
-.coming-soon-icon{font-family:var(--font-mono);font-size:1.2rem;font-weight:700;color:var(--accent-light);margin-bottom:12px;letter-spacing:0.1em}
-.coming-soon h3{font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:8px}
-.coming-soon p{font-size:0.85rem;color:var(--text-lighter)}
+/* === About === */
+.about-grid{display:grid;grid-template-columns:2fr 3fr;gap:60px;align-items:start}
+.img-reveal{overflow:hidden;border-radius:4px;opacity:0;transform:translateY(30px);transition:opacity 0.8s var(--ease),transform 0.8s var(--ease)}
+.img-reveal.visible{opacity:1;transform:translateY(0)}
+.img-reveal img{transform:scale(1.05);transition:transform 1s var(--ease)}
+.img-reveal.visible img{transform:scale(1)}
+.about-img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.about-text{padding-top:20px}
+.about-text p{font-size:0.95rem;color:var(--text-secondary);line-height:1.9;margin-bottom:16px}
+.about-text p strong{color:var(--text);font-weight:600}
+.about-skills{display:flex;flex-wrap:wrap;gap:0;margin-top:32px;border-top:1px solid var(--border);padding-top:24px}
+.about-skills span{font-size:0.75rem;color:var(--text-secondary);padding:6px 0;margin-right:24px;position:relative;padding-bottom:4px}
+.about-skills span::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--accent);transition:width 0.4s var(--ease)}
+.about-skills span:hover::after{width:100%}
+.about-skills span:hover{color:var(--text)}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;gap:32px}}
 
-/* ===== Contact ===== */
-.contact-grid{display:flex;gap:24px;flex-wrap:wrap;margin-top:48px}
-.contact-item{flex:1;min-width:200px;background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center;box-shadow:var(--shadow);transition:transform 0.3s ease,box-shadow 0.3s ease,border-color 0.3s;text-decoration:none;color:inherit;display:block}
-.contact-item:nth-child(1):hover{transform:rotate(-1.5deg) scale(1.02);box-shadow:0 8px 24px rgba(139,92,246,0.1);border-color:var(--accent-light)}
-.contact-item:nth-child(2):hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(139,92,246,0.1);border-color:var(--accent-light)}
-.contact-item:nth-child(3):hover{transform:rotate(1.5deg) scale(1.02);box-shadow:0 8px 24px rgba(139,92,246,0.1);border-color:var(--accent-light)}
-.contact-item .ci-icon{font-family:var(--font-mono);font-size:1.2rem;font-weight:700;width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;border-radius:12px;background:linear-gradient(135deg,#ede9fe,#f5f3ff);color:var(--accent-dark)}
-.contact-item .ci-label{font-size:0.72rem;font-weight:700;color:var(--text-lighter);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px}
-.contact-item .ci-value{font-size:0.9rem;color:var(--text);font-weight:500}
+/* === Stats === */
+.stats-section{padding:100px 40px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 32px;max-width:800px;margin:0 auto;text-align:center}
+.stat-number{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,3.8rem);font-weight:700;color:var(--text);line-height:1.1;display:block}
+.stat-label{font-family:var(--font-mono);font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:32px 24px}}
 
-/* ===== Footer ===== */
-.footer{text-align:center;padding:40px 24px;border-top:1px solid var(--border);color:var(--text-lighter);font-size:0.78rem}
-.footer p+p{margin-top:4px}
-.footer a{color:var(--accent);text-decoration:none}
+/* === Projects === */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+.project-card{background:var(--bg-white);border-radius:6px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform 0.4s var(--ease),box-shadow 0.4s var(--ease)}
+.project-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,0,0,0.08)}
+.project-card-img{width:100%;height:200px;object-fit:cover;transition:transform 0.6s var(--ease)}
+.project-card:hover .project-card-img{transform:scale(1.03)}
+.project-card-body{padding:24px}
+.project-card-tag{font-family:var(--font-mono);font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:8px}
+.project-card-title{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--text);margin-bottom:4px;transition:color 0.3s var(--ease)}
+.project-card:hover .project-card-title{color:var(--accent)}
+.project-card-sub{font-size:0.8rem;color:var(--text-tertiary);margin-bottom:12px}
+.project-card-desc{font-size:0.85rem;color:var(--text-secondary);line-height:1.7;margin-bottom:16px}
+.project-card-meta{font-family:var(--font-mono);font-size:0.7rem;color:var(--text-secondary)}
 
-/* ===== Scroll Progress Bar ===== */
-.scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#8b5cf6,#6366f1);width:0%;z-index:999;transition:none;border-radius:0 2px 2px 0}
+/* === Experience === */
+.exp-list{margin-top:16px}
+.exp-item{padding:40px 0;border-bottom:1px solid var(--border);position:relative;transition:background 0.3s var(--ease)}
+.exp-item:first-child{border-top:1px solid var(--border)}
+.exp-item:hover{background:rgba(0,0,0,0.015)}
+.exp-item::after{content:'';display:block;width:60px;height:1px;background:var(--text);margin-top:32px;transition:width 0.5s var(--ease)}
+.exp-item:hover::after{width:100%}
+.exp-date{font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.06em;color:var(--text-tertiary);margin-bottom:8px}
+.exp-header{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.exp-logo{width:48px;height:48px;border-radius:4px;object-fit:cover;flex-shrink:0}
+.exp-title{font-family:var(--font-display);font-size:1.2rem;font-weight:600;color:var(--text)}
+.exp-role{font-size:0.85rem;color:var(--text-secondary);margin-top:2px}
+.exp-details{list-style:none;margin-left:64px}
+.exp-details li{font-size:0.85rem;color:var(--text-secondary);line-height:1.8;padding-left:16px;position:relative}
+.exp-details li::before{content:'\2014';position:absolute;left:0;color:var(--text-tertiary)}
+@media(max-width:768px){.exp-details{margin-left:0}}
 
-/* ===== Pegboard Sway ===== */
-.hook-card:hover .card-inner{animation:sway 2s ease-in-out infinite;transform-origin:top center}
-@keyframes sway{0%,100%{transform:rotate(-0.8deg) translateY(-3px)}50%{transform:rotate(0.8deg) translateY(-3px)}}
+/* === Notes === */
+.notes-list{margin-top:16px}
+.note-item{padding:24px 0;border-bottom:1px solid var(--border)}
+.note-item:first-child{border-top:1px solid var(--border)}
+.note-date{font-family:var(--font-mono);font-size:0.65rem;letter-spacing:0.06em;color:var(--text-tertiary);margin-bottom:4px}
+.note-title{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--text);transition:color 0.3s var(--ease);cursor:default}
+.note-item:hover .note-title{color:var(--accent)}
 
-/* ===== Timeline Dot Glow ===== */
-.timeline-item::before{transition:transform 0.3s ease,box-shadow 0.3s ease,background 0.3s ease}
-.timeline-item.dot-near::before{transform:scale(1.6);box-shadow:0 0 0 6px rgba(139,92,246,0.15),0 0 20px rgba(139,92,246,0.3);background:var(--accent)}
+/* === Life === */
+.life-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px}
+.life-placeholder{aspect-ratio:1;border-radius:4px;background:var(--bg-warm)}
+.life-placeholder:nth-child(2){background:var(--bg-cool)}
+.life-placeholder:nth-child(3){background:#e5ddd0}
+.life-placeholder:nth-child(4){background:#dde5e8}
+.life-placeholder:nth-child(5){background:#e8e5dd}
+.life-placeholder:nth-child(6){background:#ddd}
+.life-placeholder:nth-child(7){background:var(--bg-warm)}
+.life-placeholder:nth-child(8){background:var(--bg-cool)}
+.life-empty{text-align:center;padding:32px 0;font-size:0.85rem;color:var(--text-tertiary);font-style:italic;grid-column:1/-1}
+@media(max-width:768px){.life-grid{grid-template-columns:repeat(2,1fr)}}
 
-/* ===== Responsive ===== */
+/* === Contact === */
+.contact{color:#fff;text-align:center}
+.contact .section-label{color:rgba(255,255,255,0.4)}
+.contact-heading{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);font-weight:700;color:#fff;margin-bottom:48px}
+.contact-list{list-style:none;display:flex;flex-direction:column;gap:16px;align-items:center;margin-bottom:60px}
+.contact-list li{font-size:1.1rem;color:rgba(255,255,255,0.8)}
+.contact-list a{color:rgba(255,255,255,0.8);text-decoration:none;position:relative;padding-bottom:2px}
+.contact-list a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:rgba(255,255,255,0.8);transition:width 0.4s var(--ease)}
+.contact-list a:hover::after{width:100%}
+.contact-list a:hover{color:#fff}
+
+/* === Footer === */
+.footer{color:rgba(255,255,255,0.4);text-align:center;padding:32px 40px;border-top:1px solid rgba(255,255,255,0.06);font-size:0.75rem}
+.footer a{color:rgba(255,255,255,0.6);text-decoration:none;position:relative;padding-bottom:1px}
+.footer a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:rgba(255,255,255,0.6);transition:width 0.3s var(--ease)}
+.footer a:hover::after{width:100%}
+.footer a:hover{color:#fff}
+.footer-links{margin-top:8px;display:flex;gap:24px;justify-content:center}
+
+/* === Responsive === */
 @media(max-width:768px){
-  .section{padding:60px 20px}
-  .section-title{font-size:1.6rem}
-  .hook-board{grid-template-columns:1fr;gap:36px}
-  .hero h1{font-size:2.4rem}
-  .hero-stats{gap:20px}
-  .timeline{padding-left:32px}
-  .timeline-item::before{left:-32px}
+  .section{padding:80px 24px}
+  .stats-section{padding:60px 24px}
+  .rotate-section{padding:80px 24px}
+  .hero{padding:100px 24px 60px}
+  .hero-title-line{font-size:clamp(2.8rem,10vw,4rem)}
 }
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .hero-top,.hero-title-line,.hero-subtitle,.hero-scroll{animation:none;opacity:1;transform:none}
+  .rotate-word{transition:none}
+  .marquee-track{animation:none}
+  .img-reveal{opacity:1;transform:none}
+  .img-reveal img{transform:none}
+  .nav-transition .section-inner{transition:none}
+  .section-blend::before{display:none}
+}
+
+/* === Section Color Blend === */
+.section-blend{position:relative}
+.section-blend::before{content:'';position:absolute;top:-60px;left:0;right:0;height:60px;pointer-events:none;z-index:1}
+.sec-about::before{background:linear-gradient(to bottom,var(--bg-cream),var(--bg-white))}
+.sec-stats::before{background:linear-gradient(to bottom,var(--bg-white),var(--bg-cream))}
+.sec-projects::before{background:linear-gradient(to bottom,var(--bg-cream),var(--bg-warm))}
+.sec-experience::before{background:linear-gradient(to bottom,var(--bg-warm),var(--bg-white))}
+.sec-notes::before{background:linear-gradient(to bottom,var(--bg-white),var(--bg-cool))}
+.sec-life::before{background:linear-gradient(to bottom,var(--bg-cool),var(--bg-cream))}
+.sec-contact::before{background:linear-gradient(to bottom,var(--bg-cream),var(--bg-dark))}
+
+/* === Image Blur-Up === */
+.img-blur-wrap{position:relative;overflow:hidden;border-radius:4px}
+.img-blur-wrap .img-placeholder{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(20px);transform:scale(1.1);transition:opacity 0.6s var(--ease);z-index:1}
+.img-blur-wrap.loaded .img-placeholder{opacity:0}
+.img-blur-wrap img{opacity:0;transition:opacity 0.6s var(--ease)}
+.img-blur-wrap.loaded img{opacity:1}
 </style>
 </head>
 <body>
+
 <div class="scroll-progress" id="scroll-progress"></div>
 
 <!-- Nav -->
-<nav class="nav">
+<nav class="nav" id="nav">
   <span class="nav-brand">SHEN JINGYI</span>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
-    <li><a href="#projects">Projects</a></li>
+    <li><a href="#projects">Work</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="https://lulu050713.github.io/hr-dashboard/" target="_blank">Dashboard</a></li>
+    <li><a href="https://lulu050713.github.io/hr-dashboard/" target="_blank">Dashboard ↗</a></li>
   </ul>
 </nav>
 
 <!-- Hero -->
-<section class="hero pegboard">
-  <div class="hero-tag"><span class="dot"></span> Open to opportunities</div>
-  <h1>用<em>心</em>做招聘<br>用<em>工具</em>提效率</h1>
-  <p class="hero-desc">2027届HR新人 · 游戏行业招聘实践者 · AI工具深度用户<br>相信好的HR不止会筛简历，更懂业务、能建流程、善用技术</p>
-  <div class="hero-stats">
-    <div class="hero-stat"><div class="hero-stat-num">44</div><div class="hero-stat-label">累计入职</div></div>
-    <div class="hero-stat"><div class="hero-stat-num">5</div><div class="hero-stat-label">Offer 阶段</div></div>
-    <div class="hero-stat"><div class="hero-stat-num">10+</div><div class="hero-stat-label">竞赛奖项</div></div>
+<section class="hero">
+  <div class="hero-content" id="hero-content">
+    <div class="hero-top">SHEN JINGYI</div>
+    <h1>
+      <span class="hero-title-line">Doing recruitment</span>
+      <span class="hero-title-line"><em>FOR A</em> reason.</span>
+    </h1>
+    <p class="hero-subtitle">游戏行业HR · AI工具实践者 · 2027届</p>
   </div>
-  <div class="hero-scroll"><span>往下看</span><span class="arrow">↓</span></div>
+  <div class="hero-scroll">Scroll ↓</div>
 </section>
 
-<!-- About -->
-<section class="section" id="about">
-  <div class="section-label">About Me</div>
-  <h2 class="section-title">从校园到网易，每一步都算数</h2>
-  <p class="section-sub">湖南师范大学会展经济与管理专业，预备党员。两份HR实习 + 多个创业项目 = 一个正在生长的HR。</p>
-  
-  <div class="about-grid">
-    <div class="about-text">
-      <p>我是<strong>沈婧怡</strong>，2027届本科生，目前在<strong>网易游戏</strong>担任HR实习生，负责美术、策划、程序、测开等多岗位全流程招聘。</p>
-      <p style="margin-top:16px">在此之前，我在<strong>英富曼（上海）</strong>独立完成44名实习生招聘，到岗率90%；在校期间作为创新创业论坛负责人组织7场大型竞赛，统筹2000+人次。</p>
-      <p style="margin-top:16px">我相信<strong>AI不会取代HR，但会用AI的HR会取代不会用的</strong>。日常使用Claude + OpenClaw搭建评估工作流，深度参与AI寻访平台共建。</p>
-      <div class="skills-cloud">
-        <span class="skill-tag highlight">招聘全流程</span>
-        <span class="skill-tag">AI工具链</span>
-        <span class="skill-tag">数据分析</span>
-        <span class="skill-tag">活动统筹</span>
-        <span class="skill-tag">Office全家桶</span>
-        <span class="skill-tag">PS / PR / 剪映</span>
-        <span class="skill-tag">海报设计</span>
-        <span class="skill-tag">短视频剪辑</span>
-        <span class="skill-tag">英语四级</span>
-        <span class="skill-tag">计算机二级</span>
-        <span class="skill-tag">导游资格证</span>
-      </div>
+<!-- Rotating Words -->
+<section class="rotate-section">
+  <div class="rotate-inner">
+    <div class="rotate-prefix">I build</div>
+    <div class="rotate-stack" id="rotate-stack">
+      <span class="rotate-word active">Recruitment Pipelines</span>
+      <span class="rotate-word">AI Workflows</span>
+      <span class="rotate-word">Talent Maps</span>
+      <span class="rotate-word">HR Tools</span>
+      <span class="rotate-word">Candidate Experience</span>
     </div>
-    <div class="about-img">
-      <div class="about-img-content">
-        <div class="school">湖南师范大学</div>
-        <div class="degree">会展经济与管理 · 2027届</div>
-        <span class="badge">211</span>
-        <span class="badge">预备党员</span>
-        <span class="badge">综合成绩前列</span>
-        <div style="margin-top:20px;font-size:0.75rem;opacity:0.7">
-          长沙 · 2023.09 - 2027.07<br>
-          主修：人力资源 · 公共关系学 · 会展策划
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span>Get in touch · Let's build better hiring · 游戏行业招聘 · AI驱动的HR实践 · </span>
+    <span>Get in touch · Let's build better hiring · 游戏行业招聘 · AI驱动的HR实践 · </span>
+    <span>Get in touch · Let's build better hiring · 游戏行业招聘 · AI驱动的HR实践 · </span>
+  </div>
+</div>
+
+<!-- About -->
+<section class="section sec-about section-blend" id="about">
+  <div class="section-inner">
+    <div class="section-label reveal">About</div>
+    <h2 class="section-title reveal stagger-1">关于我</h2>
+    <div class="section-divider reveal stagger-2"></div>
+    <div class="about-grid">
+      <div class="img-reveal img-blur-wrap" id="about-img-wrap">
+        <div class="img-placeholder" style="background-image:url('图片/海鸥.jpg')"></div>
+        <img class="about-img" src="图片/海鸥.jpg" alt="沈婧怡" loading="lazy">
+      </div>
+      <div class="about-text reveal stagger-2">
+        <p>我叫<strong>沈婧怡</strong>，你可以叫我噜噜！👋</p>
+        <p>爱穿白衣服，但保持 <strong>100% 弄脏率</strong>。</p>
+        <p>近期最有成就的事：一个人来杭州租房实习，一待就是大半年。两段 HR 经历，英富曼那三个月教会我什么叫「量」，<strong>44 人到岗，周均 25 场面试</strong>。到了网易，节奏反而慢下来。从量到质，是学会<strong>看人更细、推荐更准</strong>，更会和业务扯皮~</p>
+        <p>工作之外，希望能探索世界！比赛、下乡、创业、做志愿者，什么都想试试。比起一个人闷头做事，我更享受<strong>跟人搭伙干活</strong>的状态。</p>
+        <p><strong>湖南师大 2027 届 · 211 · 会展经济与管理 · 党员</strong></p>
+        <div class="about-skills">
+          <span>招聘全流程</span>
+          <span>AI工具链</span>
+          <span>数据分析</span>
+          <span>活动统筹</span>
+          <span>Office全家桶</span>
+          <span>PS / PR / 剪映</span>
+          <span>海报设计</span>
+          <span>短视频剪辑</span>
+          <span>英语四级</span>
+          <span>计算机二级</span>
+          <span>导游资格证</span>
         </div>
       </div>
     </div>
   </div>
+</section>
 
+<!-- Stats -->
+<section class="stats-section sec-stats section-blend">
+  <div class="stats-grid">
+    <div class="reveal stagger-1">
+      <span class="stat-number" data-target="250" data-suffix="+">0+</span>
+      <div class="stat-label">电话初筛</div>
+    </div>
+    <div class="reveal stagger-2">
+      <span class="stat-number" data-target="135" data-suffix="+">0+</span>
+      <div class="stat-label">推荐业务</div>
+    </div>
+    <div class="reveal stagger-3">
+      <span class="stat-number" data-target="5" data-suffix="">0</span>
+      <div class="stat-label">Offer 阶段</div>
+    </div>
+    <div class="reveal stagger-4">
+      <span class="stat-number" data-target="44" data-suffix="">0</span>
+      <div class="stat-label">累计入职</div>
+    </div>
+    <div class="reveal stagger-5">
+      <span class="stat-number" data-target="16" data-suffix="">0</span>
+      <div class="stat-label">管道活跃</div>
+    </div>
+    <div class="reveal">
+      <span class="stat-number" data-target="10" data-suffix="+">0+</span>
+      <div class="stat-label">竞赛奖项</div>
+    </div>
+  </div>
 </section>
 
 <!-- Projects -->
-<section class="section" id="projects" style="background:linear-gradient(180deg,transparent 0%,rgba(139,92,246,0.03) 50%,transparent 100%)">
-  <div class="section-label">Selected Projects</div>
-  <h2 class="section-title">项目与实践</h2>
-  <p class="section-sub">不是纸上谈兵——每个项目都有真实成果和数据支撑</p>
-
-  <div class="hook-board">
-    <!-- 白茶助农 -->
-    <div class="hook-card">
-      <div class="card-inner">
-        <img class="card-img" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785490596741_3924_3709ec34004dc6d7b5761e2d7bf2ebee.jpg" alt="白茶助农" loading="lazy">
-        <span class="card-tag tag-green">项目负责人</span>
-        <h3 class="card-title">白茶助农计划</h3>
-        <p class="card-sub">质心品牌 · 2025.01 - 至今</p>
-        <p class="card-desc">从项目企划、产品设计到供应商对接、上架全流程主导。深入福鼎茶园调研，品牌「质心」获十余家媒体报道及福鼎电视台专访。</p>
-        <div class="card-meta">
-          <span>大创立项 ¥10,000</span>
-          <span>盈利 ¥20,000</span>
+<section class="section sec-projects section-blend" id="projects">
+  <div class="section-inner">
+    <div class="section-label reveal">Selected Projects</div>
+    <h2 class="section-title reveal stagger-1">项目与实践</h2>
+    <div class="section-divider reveal stagger-2"></div>
+    <div class="projects-grid">
+      <div class="project-card reveal stagger-1">
+        <img class="project-card-img" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785490596741_3924_3709ec34004dc6d7b5761e2d7bf2ebee.jpg" alt="白茶助农" loading="lazy">
+        <div class="project-card-body">
+          <div class="project-card-tag">项目负责人</div>
+          <h3 class="project-card-title">白茶助农计划</h3>
+          <p class="project-card-sub">质心品牌 · 2025.01 - 至今</p>
+          <p class="project-card-desc">从项目企划、产品设计到供应商对接、上架全流程主导。深入福鼎茶园调研，品牌「质心」获十余家媒体报道及福鼎电视台专访。</p>
+          <div class="project-card-meta">大创立项 ¥10,000 · 盈利 ¥20,000</div>
         </div>
       </div>
-    </div>
-
-    <!-- 双创论坛 -->
-    <div class="hook-card">
-      <div class="card-inner">
-        <img class="card-img" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785491327086_9348_62bb3a1366b71cb4b4234c4dd8a98633.jpg" alt="双创论坛" loading="lazy">
-        <span class="card-tag tag-purple">论坛负责人</span>
-        <h3 class="card-title">创新创业论坛</h3>
-        <p class="card-sub">7场大型竞赛 · 2023.07 - 至今</p>
-        <p class="card-desc">组织并主持多场双创讲座与培训，统筹2000+人次服务。独立审核450+份参赛材料，负责活动主持、海报制作、新闻撰写全流程。</p>
-        <div class="card-meta">
-          <span>7场大赛</span>
-          <span>2000+人次</span>
+      <div class="project-card reveal stagger-2">
+        <img class="project-card-img" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785491327086_9348_62bb3a1366b71cb4b4234c4dd8a98633.jpg" alt="双创论坛" loading="lazy">
+        <div class="project-card-body">
+          <div class="project-card-tag">论坛负责人</div>
+          <h3 class="project-card-title">创新创业论坛</h3>
+          <p class="project-card-sub">7场大型竞赛 · 2023.07 - 至今</p>
+          <p class="project-card-desc">组织并主持多场双创讲座与培训，统筹2000+人次服务。独立审核450+份参赛材料，负责活动主持、海报制作、新闻撰写全流程。</p>
+          <div class="project-card-meta">7场大赛 · 2000+人次</div>
         </div>
       </div>
-    </div>
-
-    <!-- Awards -->
-    <div class="hook-card">
-      <div class="card-inner">
-        <div style="height:160px;border-radius:10px;margin-bottom:16px;background:linear-gradient(135deg,#ede9fe,#ddd6fe);display:flex;align-items:center;justify-content:center"><span style="font-family:var(--font-display);font-size:2.4rem;font-weight:900;color:var(--accent-dark)">10+</span></div>
-        <span class="card-tag tag-yellow">竞赛奖项</span>
-        <h3 class="card-title">竞赛获奖</h3>
-        <p class="card-sub">全部作为负责人/答辩人</p>
-        <p class="card-desc">
-          商业精英挑战赛全国亚军<br>
-          酒店策划大赛省一等奖<br>
-          商业精英挑战赛全国二等奖<br>
-          省级大创立项 · 省公益广告大赛<br>
-          校一等奖学金 · 三好学生
-        </p>
+      <div class="project-card reveal stagger-3">
+        <div class="project-card-img" style="height:200px;background:var(--bg-cool);display:flex;align-items:center;justify-content:center">
+          <span style="font-family:var(--font-display);font-size:3rem;font-weight:800;color:var(--text)">10+</span>
+        </div>
+        <div class="project-card-body">
+          <div class="project-card-tag">竞赛获奖</div>
+          <h3 class="project-card-title">竞赛奖项</h3>
+          <p class="project-card-sub">全部作为负责人/答辩人</p>
+          <p class="project-card-desc">商业精英挑战赛全国亚军 · 酒店策划大赛省一等奖 · 商业精英挑战赛全国二等奖 · 省级大创立项 · 省公益广告大赛 · 校一等奖学金 · 三好学生</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- Experience -->
-<section class="section" id="experience">
-  <div class="section-label">Experience</div>
-  <h2 class="section-title">实习经历</h2>
-  <p class="section-sub">两段HR实习 + 一段文化传媒 = 多维度职场视野</p>
-
-  <div class="timeline">
-    <!-- 网易 -->
-    <div class="timeline-item">
-      <div class="timeline-date">2026.07 — 至今 · 杭州</div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <img class="timeline-card-img" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785493569427_8715_b2e1d5f172fd18a2adb10f9408f9a686.jpg" alt="网易" loading="lazy">
+<section class="section sec-experience section-blend" id="experience">
+  <div class="section-inner">
+    <div class="section-label reveal">Experience</div>
+    <h2 class="section-title reveal stagger-1">Work History</h2>
+    <div class="section-divider reveal stagger-2"></div>
+    <div class="exp-list">
+      <div class="exp-item reveal stagger-1">
+        <div class="exp-date">2026.07 — 至今 · 杭州</div>
+        <div class="exp-header">
+          <img class="exp-logo" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785493569427_8715_b2e1d5f172fd18a2adb10f9408f9a686.jpg" alt="网易" loading="lazy">
           <div>
-            <h3>网易游戏</h3>
-            <span class="role">HR 实习生</span>
+            <div class="exp-title">网易游戏</div>
+            <div class="exp-role">HR 实习生</div>
           </div>
         </div>
-        <ul>
+        <ul class="exp-details">
           <li>负责美术/策划/程序/测开多岗位全流程招聘</li>
           <li>月内250+电话初筛，135+推荐业务，5人至Offer，16人管道活跃</li>
           <li>深度参与AI寻访平台共建，输出需求文档与测试反馈</li>
@@ -319,20 +426,16 @@ body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans
           <li>参与校招活动组织与伯乐内推执行</li>
         </ul>
       </div>
-    </div>
-
-    <!-- 英富曼 -->
-    <div class="timeline-item">
-      <div class="timeline-date">2026.03 — 2026.07 · 上海</div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <img class="timeline-card-img" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785493402919_4156_fdf3304d4313e34f83463b048d085e8a.jpg" alt="英富曼" loading="lazy">
+      <div class="exp-item reveal stagger-2">
+        <div class="exp-date">2026.03 — 2026.07 · 上海</div>
+        <div class="exp-header">
+          <img class="exp-logo" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785493402919_4156_fdf3304d4313e34f83463b048d085e8a.jpg" alt="英富曼" loading="lazy">
           <div>
-            <h3>英富曼企业管理（上海）</h3>
-            <span class="role">HR 实习生</span>
+            <div class="exp-title">英富曼企业管理（上海）</div>
+            <div class="exp-role">HR 实习生</div>
           </div>
         </div>
-        <ul>
+        <ul class="exp-details">
           <li>独立负责多城市全流程实习生招聘，44人入职，到岗率90%</li>
           <li>周均面试25场，二面通过率60%</li>
           <li>统筹宁波两所高校校招项目，覆盖学生300+人</li>
@@ -340,20 +443,16 @@ body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans
           <li>搭建标准化面试话术库，生成招聘周报与月报</li>
         </ul>
       </div>
-    </div>
-
-    <!-- 龙娱 -->
-    <div class="timeline-item">
-      <div class="timeline-date">2025.07 — 2025.09 · 温州</div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <img class="timeline-card-img" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785492986672_4066_02024568298722b8af93c7c75d01124e.jpg" alt="龙娱" loading="lazy">
+      <div class="exp-item reveal stagger-3">
+        <div class="exp-date">2025.07 — 2025.09 · 温州</div>
+        <div class="exp-header">
+          <img class="exp-logo" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785492986672_4066_02024568298722b8af93c7c75d01124e.jpg" alt="龙娱" loading="lazy">
           <div>
-            <h3>温州龙娱文化传媒</h3>
-            <span class="role">项目部实习生</span>
+            <div class="exp-title">温州龙娱文化传媒</div>
+            <div class="exp-role">项目部实习生</div>
           </div>
         </div>
-        <ul>
+        <ul class="exp-details">
           <li>大型演唱会现场执行，对接安保团队完成人员动线协调</li>
           <li>独立制作演出宣传图、电子歌词本等宣发物料</li>
           <li>运营抖音粉丝社群，解答演唱会咨询100+条</li>
@@ -365,200 +464,181 @@ body{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans
   </div>
 </section>
 
-<!-- Blog -->
-<section class="section" id="blog">
-  <div class="section-label">Notes</div>
-  <h2 class="section-title">想法与记录</h2>
-  <p class="section-sub">关于HR、AI与游戏行业的碎片思考</p>
-  <div class="coming-soon">
-    <div class="coming-soon-icon">// TODO</div>
-    <h3>正在酝酿中</h3>
-    <p>一些关于招聘、AI 工具和职场成长的思考，很快会在这里出现</p>
+<!-- Notes -->
+<section class="section sec-notes section-blend" id="notes">
+  <div class="section-inner">
+    <div class="section-label reveal">Notes</div>
+    <h2 class="section-title reveal stagger-1">想法与记录</h2>
+    <div class="section-divider reveal stagger-2"></div>
+    <div class="notes-list">
+      <div class="note-item reveal stagger-1">
+        <div class="note-date">2026.08</div>
+        <div class="note-title">44人入职背后：实习生批量招聘的SOP是怎么跑通的</div>
+      </div>
+      <div class="note-item reveal stagger-2">
+        <div class="note-date">2026.07</div>
+        <div class="note-title">AI寻访平台从0到1：一个HR实习生的产品共建视角</div>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- Life -->
-<section class="section" id="life" style="background:linear-gradient(180deg,transparent 0%,rgba(124,92,191,0.03) 50%,transparent 100%)">
-  <div class="section-label">Life</div>
-  <h2 class="section-title">生活切片</h2>
-  <p class="section-sub">工作之外，还有一个爱探索、爱记录的我</p>
-  <div class="coming-soon">
-    <div class="coming-soon-icon">[ ... ]</div>
-    <h3>照片墙整理中</h3>
-    <p>旅行、美食、演唱会、日常碎片——正在收集中</p>
+<section class="section sec-life section-blend" id="life">
+  <div class="section-inner">
+    <div class="section-label reveal">Life</div>
+    <h2 class="section-title reveal stagger-1">生活切片</h2>
+    <div class="section-divider reveal stagger-2"></div>
+    <div class="life-grid">
+      <div class="life-placeholder"></div>
+      <div class="life-placeholder"></div>
+      <div class="life-placeholder"></div>
+      <div class="life-placeholder"></div>
+      <div class="life-placeholder"></div>
+      <div class="life-placeholder"></div>
+      <div class="life-placeholder"></div>
+      <div class="life-placeholder"></div>
+      <p class="life-empty">照片整理中，很快会有内容</p>
+    </div>
   </div>
 </section>
 
 <!-- Contact -->
-<section class="section" id="contact">
-  <div class="section-label">Get in Touch</div>
-  <h2 class="section-title">联系方式</h2>
-  <p class="section-sub">欢迎交流，不管是招聘合作还是单纯聊聊</p>
-  <div class="contact-grid">
-    <a href="mailto:3061006817@qq.com" class="contact-item">
-      <div class="ci-icon">@</div>
-      <div class="ci-label">Email</div>
-      <div class="ci-value">3061006817@qq.com</div>
-    </a>
-    <div class="contact-item">
-      <div class="ci-icon">T</div>
-      <div class="ci-label">Phone</div>
-      <div class="ci-value">18257782205</div>
-    </div>
-    <div class="contact-item">
-      <div class="ci-icon">&bull;</div>
-      <div class="ci-label">Location</div>
-      <div class="ci-value">杭州</div>
-    </div>
+<section class="section sec-contact section-blend contact" id="contact">
+  <div class="section-inner">
+    <h2 class="contact-heading reveal">Let's talk.</h2>
+    <ul class="contact-list">
+      <li class="reveal stagger-1"><a href="mailto:3061006817@qq.com">3061006817@qq.com</a></li>
+      <li class="reveal stagger-2">18257782205</li>
+      <li class="reveal stagger-3">杭州</li>
+    </ul>
   </div>
 </section>
 
 <!-- Footer -->
 <footer class="footer">
-  <p>© 2026 沈婧怡 · 用心做招聘，用工具提效率</p>
-  <p>Also check → <a href="https://lulu050713.github.io/hr-dashboard/">HR Operations Dashboard</a></p>
+  <p>&copy; 2026 沈婧怡 · 用心做招聘</p>
+  <div class="footer-links">
+    <a href="https://lulu050713.github.io/hr-dashboard/" target="_blank">Dashboard</a>
+  </div>
 </footer>
 
 <script>
-// Smooth scroll + nav highlight
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',e=>{
-    e.preventDefault();
-    document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
-  });
-});
+(function(){
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Fade-in on scroll
-const observer=new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}});
-},{threshold:0.1});
+  // === Nav scroll ===
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function(){
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  }, {passive:true});
 
-document.querySelectorAll('.hook-card,.timeline-item,.about-grid,.contact-item,.coming-soon').forEach(el=>{
-  el.style.opacity='0';
-  el.style.transform='translateY(24px)';
-  el.style.transition='opacity 0.6s ease, transform 0.6s ease';
-  observer.observe(el);
-});
+  // === Scroll progress ===
+  var bar = document.getElementById('scroll-progress');
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  }, {passive:true});
 
-// === Creative Micro-Interactions ===
-if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-
-  // 3D Tilt on cards
-  document.querySelectorAll('.hook-card .card-inner, .timeline-card, .contact-item').forEach(function(card){
-    card.addEventListener('mousemove',function(e){
-      var r=card.getBoundingClientRect();
-      var x=(e.clientX-r.left)/r.width-0.5;
-      var y=(e.clientY-r.top)/r.height-0.5;
-      card.style.transform='perspective(600px) rotateY('+(x*5)+'deg) rotateX('+(-y*5)+'deg) translateY(-3px)';
-    });
-    card.addEventListener('mouseleave',function(){
-      card.style.transform='';
-      card.style.transition='transform 0.4s cubic-bezier(0.23,1,0.32,1)';
-      setTimeout(function(){card.style.transition='transform 0.3s ease, box-shadow 0.3s ease';},400);
-    });
+  // === Image blur-up ===
+  document.querySelectorAll('.img-blur-wrap img').forEach(function(img){
+    function onLoad(){ img.closest('.img-blur-wrap').classList.add('loaded'); }
+    if(img.complete) onLoad();
+    else img.addEventListener('load', onLoad);
   });
 
-  // Number count-up
-  var nums=document.querySelectorAll('.hero-stat-num');
-  var numObs=new IntersectionObserver(function(entries){
+  if(rm) {
+    document.querySelectorAll('.reveal,.img-reveal,.img-blur-wrap').forEach(function(el){
+      el.classList.add('visible'); el.classList.add('loaded');
+    });
+    document.querySelectorAll('.stat-number').forEach(function(el){
+      el.textContent = el.getAttribute('data-target') + (el.getAttribute('data-suffix') || '');
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        var t = document.querySelector(a.getAttribute('href'));
+        if(t) window.scrollTo({top: t.offsetTop - 80, behavior:'smooth'});
+      });
+    });
+    return;
+  }
+
+  // === Hero parallax ===
+  var heroContent = document.getElementById('hero-content');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY < window.innerHeight){
+      heroContent.style.transform = 'translateY(' + (window.scrollY * 0.3) + 'px)';
+      heroContent.style.opacity = 1 - window.scrollY / (window.innerHeight * 0.7);
+    }
+  }, {passive:true});
+
+  // === Reveal observer (defined early so nav transition can use it) ===
+  var revealObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.1});
+  document.querySelectorAll('.reveal,.img-reveal,.img-blur-wrap').forEach(function(el){revealObs.observe(el);});
+
+  // === Number count-up ===
+  var statObs = new IntersectionObserver(function(entries){
     entries.forEach(function(entry){
       if(!entry.isIntersecting) return;
-      var el=entry.target;
-      numObs.unobserve(el);
-      var text=el.textContent.trim();
-      var match=text.match(/^(\d+)(.*)$/);
-      if(!match) return;
-      var target=parseInt(match[1],10);
-      var suffix=match[2]||'';
-      var start=performance.now();
-      var duration=1000;
+      var el = entry.target;
+      statObs.unobserve(el);
+      var target = parseInt(el.getAttribute('data-target'),10);
+      var suffix = el.getAttribute('data-suffix') || '';
+      var duration = 1500;
+      var start = performance.now();
       function step(now){
-        var p=Math.min((now-start)/duration,1);
-        var ease=1-Math.pow(1-p,3);
-        el.textContent=Math.round(target*ease)+suffix;
-        if(p<1) requestAnimationFrame(step);
+        var p = Math.min((now - start) / duration, 1);
+        var ease = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * ease) + suffix;
+        if(p < 1) requestAnimationFrame(step);
       }
-      el.textContent='0'+suffix;
+      el.textContent = '0' + suffix;
       requestAnimationFrame(step);
     });
-  },{threshold:0.5});
-  nums.forEach(function(el){numObs.observe(el);});
+  }, {threshold:0.6});
+  document.querySelectorAll('.stat-number').forEach(function(el){statObs.observe(el);});
 
-  // Elastic press on skill tags
-  document.querySelectorAll('.skill-tag').forEach(function(tag){
-    tag.addEventListener('mousedown',function(){
-      tag.style.transform='scale(0.9)';
-      tag.style.transition='transform 0.1s ease-in';
-    });
-    tag.addEventListener('mouseup',function(){
-      tag.style.transform='scale(1) translateY(-2px)';
-      tag.style.transition='transform 0.4s cubic-bezier(0.34,1.56,0.64,1)';
-    });
-    tag.addEventListener('mouseleave',function(){
-      tag.style.transform='';
-      tag.style.transition='all 0.2s';
+  // === Nav smooth scroll ===
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var target = document.querySelector(a.getAttribute('href'));
+      if(target) window.scrollTo({top: target.offsetTop - 80, behavior:'smooth'});
     });
   });
 
-  // Magnetic effect on nav brand
-  var brand=document.querySelector('.nav-brand');
-  if(brand){
-    brand.addEventListener('mousemove',function(e){
-      var r=brand.getBoundingClientRect();
-      var x=e.clientX-r.left-r.width/2;
-      var y=e.clientY-r.top-r.height/2;
-      brand.style.transform='translate('+(x*0.12)+'px,'+(y*0.2)+'px)';
-    });
-    brand.addEventListener('mouseleave',function(){
-      brand.style.transform='';
-      brand.style.transition='transform 0.3s cubic-bezier(0.23,1,0.32,1)';
-      setTimeout(function(){brand.style.transition='';},300);
-    });
-  }
-
-  // Hero cursor glow
-  var hero=document.querySelector('.hero');
-  if(hero){
-    var glow=document.createElement('div');
-    glow.style.cssText='position:absolute;width:280px;height:280px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(139,92,246,0.07) 0%,transparent 70%);transform:translate(-50%,-50%);opacity:0;transition:opacity 0.3s';
-    hero.appendChild(glow);
-    hero.addEventListener('mousemove',function(e){
-      var r=hero.getBoundingClientRect();
-      glow.style.left=(e.clientX-r.left)+'px';
-      glow.style.top=(e.clientY-r.top)+'px';
-      glow.style.opacity='1';
-    });
-    hero.addEventListener('mouseleave',function(){glow.style.opacity='0';});
-  }
-
-  // Scroll progress bar
-  var progressBar=document.getElementById('scroll-progress');
-  if(progressBar){
-    window.addEventListener('scroll',function(){
-      var h=document.documentElement.scrollHeight-window.innerHeight;
-      var pct=h>0?(window.scrollY/h)*100:0;
-      progressBar.style.width=pct+'%';
-    });
-  }
-
-  // Timeline dot proximity glow
-  var timelineItems=document.querySelectorAll('.timeline-item');
-  if(timelineItems.length){
-    document.addEventListener('mousemove',function(e){
-      timelineItems.forEach(function(item){
-        var dot=item.getBoundingClientRect();
-        var dotX=dot.left;
-        var dotY=dot.top+8;
-        var dist=Math.sqrt(Math.pow(e.clientX-dotX,2)+Math.pow(e.clientY-dotY,2));
-        if(dist<80){
-          item.classList.add('dot-near');
-        }else{
-          item.classList.remove('dot-near');
+  // === Rotating words ===
+  var words = document.querySelectorAll('.rotate-word');
+  var current = 0;
+  if(words.length > 1){
+    setInterval(function(){
+      var prev = words[current];
+      prev.classList.remove('active');
+      prev.classList.add('exit');
+      current = (current + 1) % words.length;
+      words[current].classList.remove('exit');
+      words[current].classList.add('active');
+    }, 2500);
+    words.forEach(function(w){
+      w.addEventListener('transitionend', function(){
+        if(w.classList.contains('exit') && !w.classList.contains('active')){
+          w.classList.remove('exit');
+          w.style.transform = 'translateY(100%)';
+          setTimeout(function(){w.style.transform = '';}, 50);
         }
       });
     });
   }
-}
+
+})();
 </script>
 </body>
 </html>
