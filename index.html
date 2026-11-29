@@ -228,12 +228,59 @@ img{max-width:100%;display:block}
 .section-blend{position:relative}
 .section-blend::before{content:'';position:absolute;top:-60px;left:0;right:0;height:60px;pointer-events:none;z-index:1}
 .sec-about::before{background:linear-gradient(to bottom,var(--bg-cream),var(--bg-white))}
-.sec-stats::before{background:linear-gradient(to bottom,var(--bg-white),var(--bg-cream))}
+.sec-stats::before{background:linear-gradient(to bottom,var(--bg-warm),var(--bg-cream))}
 .sec-projects::before{background:linear-gradient(to bottom,var(--bg-cream),var(--bg-warm))}
 .sec-experience::before{background:linear-gradient(to bottom,var(--bg-warm),var(--bg-white))}
 .sec-notes::before{background:linear-gradient(to bottom,var(--bg-white),var(--bg-cool))}
 .sec-life::before{background:linear-gradient(to bottom,var(--bg-cool),var(--bg-cream))}
 .sec-contact::before{background:linear-gradient(to bottom,var(--bg-cream),var(--bg-dark))}
+
+/* === Why me === */
+.sec-why{background:var(--bg-white)}
+.feedback-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin:26px 0 6px;max-width:680px}
+.feedback-grid img{width:100%;display:block;border-radius:6px;border:1px solid rgba(44,44,44,.10);box-shadow:0 16px 34px -24px rgba(44,44,44,.42);background:#fff}
+@media(max-width:768px){.feedback-grid{grid-template-columns:1fr}}
+.sec-plan{background:var(--bg-warm)}
+.why-lead{max-width:660px;font-size:0.95rem;color:var(--text-secondary);line-height:1.9;margin-bottom:56px}
+.why-lead strong{color:var(--text);font-weight:600}
+.dim-list{border-top:1px solid rgba(0,0,0,0.14)}
+.dim{border-bottom:1px solid var(--border)}
+.dim-head{width:100%;display:grid;grid-template-columns:48px 170px 1fr 20px;column-gap:24px;align-items:center;background:none;border:0;padding:26px 0;text-align:left;cursor:pointer;font-family:inherit;color:inherit}
+.dim-num{font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.1em;color:var(--accent);align-self:start;padding-top:6px}
+.dim-name{font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--text);line-height:1.35;transition:color 0.3s var(--ease)}
+.dim-head:hover .dim-name{color:var(--accent)}
+.dim-tag{font-size:0.88rem;color:var(--text-secondary);line-height:1.65}
+.dim-tag em{display:block;font-family:var(--font-mono);font-style:normal;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-tertiary);margin-top:5px}
+.dim-plus{position:relative;width:16px;height:16px;justify-self:end}
+.dim-plus::before,.dim-plus::after{content:'';position:absolute;background:var(--text-secondary);transition:transform 0.4s var(--ease),opacity 0.3s var(--ease)}
+.dim-plus::before{left:0;top:7.5px;width:16px;height:1px}
+.dim-plus::after{left:7.5px;top:0;width:1px;height:16px}
+.dim.open .dim-plus::after{transform:scaleY(0);opacity:0}
+.dim-body{overflow:hidden;max-height:0;opacity:0;transition:max-height 0.6s var(--ease),opacity 0.4s var(--ease)}
+.dim.open .dim-body{max-height:900px;opacity:1}
+.dim-body-inner{padding:0 0 36px 72px;display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
+.dim-quote{grid-column:1/-1;font-family:var(--font-display);font-size:1.02rem;font-style:italic;line-height:1.75;color:var(--text)}
+.dim-block span{display:block;font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:8px}
+.dim-block p{font-size:0.88rem;line-height:1.9;color:var(--text-secondary)}
+.dim-block p strong{color:var(--text);font-weight:600}
+@media(max-width:768px){
+  .dim-head{grid-template-columns:32px 1fr 20px;column-gap:14px;row-gap:6px;padding:22px 0}
+  .dim-num{grid-column:1;grid-row:1}
+  .dim-name{grid-column:2;grid-row:1;font-size:1.15rem}
+  .dim-plus{grid-column:3;grid-row:1}
+  .dim-tag{grid-column:2/-1;grid-row:2;font-size:0.82rem}
+  .dim-body-inner{padding:0 0 28px 0;grid-template-columns:1fr;gap:22px}
+}
+/* === Plan === */
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:8px}
+.plan-col{border-top:1px solid rgba(0,0,0,0.16);padding-top:22px}
+.plan-step{font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.plan-num{font-family:var(--font-display);font-size:2.8rem;font-weight:700;line-height:1;color:var(--text)}
+.plan-num small{font-size:0.85rem;font-weight:400;color:var(--text-tertiary);margin-left:6px}
+.plan-title{font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:var(--text);margin:16px 0 10px}
+.plan-col p{font-size:0.86rem;color:var(--text-secondary);line-height:1.85}
+.plan-close{margin-top:56px;padding-top:28px;border-top:1px solid var(--border);font-family:var(--font-display);font-size:1.12rem;font-style:italic;line-height:1.75;color:var(--text);max-width:680px}
+@media(max-width:768px){.plan-grid{grid-template-columns:1fr;gap:32px}}
 
 /* === Image Blur-Up === */
 .img-blur-wrap{position:relative;overflow:hidden;border-radius:4px}
@@ -252,6 +299,7 @@ img{max-width:100%;display:block}
   <span class="nav-brand">SHEN JINGYI</span>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
+    <li><a href="#why">Why me</a></li>
     <li><a href="#projects">Work</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -308,7 +356,7 @@ img{max-width:100%;display:block}
       <div class="about-text reveal stagger-2">
         <p>我叫<strong>沈婧怡</strong>，你可以叫我噜噜！👋</p>
         <p>爱穿白衣服，但保持 <strong>100% 弄脏率</strong>。</p>
-        <p>近期最有成就的事：一个人来杭州租房实习，一待就是大半年。两段 HR 经历，英富曼那三个月教会我什么叫「量」，<strong>44 人到岗，周均 25 场面试</strong>。到了网易，节奏反而慢下来。从量到质，是学会<strong>看人更细、推荐更准</strong>，更会和业务扯皮~</p>
+        <p>近期最有成就的事：一个人来杭州租房实习，一待就是大半年。两段 HR 经历，英富曼那几个月教会我什么叫「量」，<strong>76 人交付、到岗率 90%，周均 25 场面试</strong>。到了网易，节奏反而慢下来。从量到质，是学会<strong>看人更细、推荐更准</strong>，更会和业务扯皮~</p>
         <p>工作之外，希望能探索世界！比赛、下乡、创业、做志愿者，什么都想试试。比起一个人闷头做事，我更享受<strong>跟人搭伙干活</strong>的状态。</p>
         <p><strong>湖南师大 2027 届 · 211 · 会展经济与管理 · 党员</strong></p>
         <div class="about-skills">
@@ -329,32 +377,189 @@ img{max-width:100%;display:block}
   </div>
 </section>
 
+<!-- Why me -->
+<section class="section sec-why" id="why">
+  <div class="section-inner">
+    <div class="section-label reveal">Why me</div>
+    <h2 class="section-title reveal stagger-1">为什么是我</h2>
+    <div class="section-divider reveal stagger-2"></div>
+    <p class="why-lead reveal stagger-2">通过帮助他人而获得自我成就感，是我一直习惯并且倾向的模式。招聘不是发 JD，是让创作者愿意留下来。<strong>热爱、敏感、学习、系统、AI</strong>——这五个词在我这儿不是标签，是五段真做过的事。点开每一条，看到的是具体的人、具体的数字。</p>
+    <div class="dim-list">
+
+      <article class="dim open reveal">
+        <button class="dim-head" type="button" aria-expanded="true" aria-controls="dim-body-1">
+          <span class="dim-num">01</span>
+          <span class="dim-name">热爱游戏</span>
+          <span class="dim-tag">我愿意为「作品感」跑腿<em>Love for the craft</em></span>
+          <span class="dim-plus" aria-hidden="true"></span>
+        </button>
+        <div class="dim-body" id="dim-body-1">
+          <div class="dim-body-inner">
+            <p class="dim-quote">「一个内容从做出来，到被喜欢，中间隔着多少没人看见的琐碎。」</p>
+            <div class="dim-block">
+              <span>我做过的事</span>
+              <p>我自己也是长期在玩的人：<strong>《星露谷物语》《潜水员戴夫》《空洞骑士：丝之歌》《无畏契约》</strong>——种田模拟、深海经营、硬核横版、战术射击，四类游戏的爽点、人群和审美几乎不重叠，这让我听得懂创作者在争什么。同时我在温州龙娱跟过一场大型演唱会：现场执行、对接安保排人流动线，独立做演出宣传图和电子歌词本，运营抖音粉丝群一条条回完 <strong>100+ 条咨询</strong>，剪 3 条短视频，再回头追曝光数据。玩家和内容现场两头我都待过——那段让我看清了创作者的世界有多琐碎。</p>
+            </div>
+            <div class="dim-block">
+              <span>对于 HR 而言</span>
+              <p>美术、程序、策划是<strong>创作者</strong>，不是待填的工位。跟他们对话之前，得先知道他们在意什么：风格被认可、作品能署名、团队不将就。通过他人的偏好去影响他人的决策，是我需要持续学习、也乐此不疲的部分。</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="dim reveal">
+        <button class="dim-head" type="button" aria-expanded="false" aria-controls="dim-body-2">
+          <span class="dim-num">02</span>
+          <span class="dim-name">高人际敏感度</span>
+          <span class="dim-tag">先把人当人，再谈岗位<em>See the person first</em></span>
+          <span class="dim-plus" aria-hidden="true"></span>
+        </button>
+        <div class="dim-body" id="dim-body-2">
+          <div class="dim-body-inner">
+            <p class="dim-quote">「最难的不是发 offer，是告诉一个人这次不合适，还让他不觉得自己被否定。」</p>
+            <div class="dim-block">
+              <span>我做过的事</span>
+              <p>换位思考是我的高频词。对不合适的人选，我会梳理清楚不合适的原因：技术栈或风格差在哪、方向该往哪修正；同时做好后续保温，讲清原因、留进人才库，而不是一句「不合适」就挂掉。同一个工作流我打包给同组 <strong>2 名同学</strong>，整体处理效率一起提升约 85%——顺手把别人的活也变轻了。</p>
+            </div>
+            <div class="dim-block">
+              <span>对于 HR 而言</span>
+              <p>招聘最容易量的是「推了几个人」，最难量的是「他来不来、留不留」。前者是 KPI，后者是温情，更是能力：一次谈薪的语气、一次被竞对抢人时的追回、一次入职第一周的关心，我相信会带来不一样的效果。</p>
+            </div>
+            <div class="feedback-grid">
+              <img src="图片/候选人反馈1.jpg" alt="候选人反馈" loading="lazy">
+              <img src="图片/候选人反馈2.jpg" alt="候选人反馈" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="dim reveal">
+        <button class="dim-head" type="button" aria-expanded="false" aria-controls="dim-body-3">
+          <span class="dim-num">03</span>
+          <span class="dim-name">学习力</span>
+          <span class="dim-tag">持续学习，稳住框架<em>Learn the skeleton</em></span>
+          <span class="dim-plus" aria-hidden="true"></span>
+        </button>
+        <div class="dim-body" id="dim-body-3">
+          <div class="dim-body-inner">
+            <p class="dim-quote">「在实战中搭建体系，面对多变的业务，只有保持学习，才能接住不断变化的挑战。」</p>
+            <div class="dim-block">
+              <span>我做过的事</span>
+              <p>会展专业出身，非人力科班。在英富曼把批量招聘跑成 SOP：<strong>76 人交付、到岗率 90%、周均 25 场面试</strong>；到网易快速熟悉游戏行业，再自己搭 AI 工作流，把单份简历处理从 <strong>10 分钟压到 2 分钟</strong>。模板一路迁移：高招 → 校招 → 其他 HR 模块。</p>
+            </div>
+            <div class="dim-block">
+              <span>对于 HR 而言</span>
+              <p>人力工作中我们总会接触到跨度很大的岗位、人员；就像游戏品类，二次元、国风、射击、模拟经营，岗位画像和作品风格几乎不通用。换一个项目，招聘口径就得重建一次。学得快，比学得多更管用。</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="dim reveal">
+        <button class="dim-head" type="button" aria-expanded="false" aria-controls="dim-body-4">
+          <span class="dim-num">04</span>
+          <span class="dim-name">系统性思考</span>
+          <span class="dim-tag">招聘是流程工程，不是勤奋问题<em>Pipeline, not effort</em></span>
+          <span class="dim-plus" aria-hidden="true"></span>
+        </button>
+        <div class="dim-body" id="dim-body-4">
+          <div class="dim-body-inner">
+            <p class="dim-quote">「一个到岗率数字背后，是六七个环节里某一环在漏。先找哪一环，再谈加不加班。」</p>
+            <div class="dim-block">
+              <span>我做过的事</span>
+              <p>一切从数据出发，关注漏斗，持续复盘。把 <strong>440 通电话 → 285 份推荐 → 17 份 Offer</strong> 画成漏斗才看清，通过率偏低的不是初筛，是美术测试（回收 80%、通过仅 48%）和二面后的等待期（5 人接了竞对 offer）。于是我做了分阶段催办机制、<strong>19 条活跃管线看板</strong>、周报月报，把问题摊到台面上再动手修。</p>
+            </div>
+            <div class="dim-block">
+              <span>对于 HR 而言</span>
+              <p>多项目组并行、HC 随版本节点波动、美术外包与正式编混用、竞对同期抢人。靠勤快填不平这些洞，得先看清系统里哪一根管子堵了。</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="dim reveal">
+        <button class="dim-head" type="button" aria-expanded="false" aria-controls="dim-body-5">
+          <span class="dim-num">05</span>
+          <span class="dim-name">AI 素养</span>
+          <span class="dim-tag">AI 不替我做判断，替我省下判断的时间<em>AI as leverage</em></span>
+          <span class="dim-plus" aria-hidden="true"></span>
+        </button>
+        <div class="dim-body" id="dim-body-5">
+          <div class="dim-body-inner">
+            <p class="dim-quote">「AI 会改的不是 HR 的效率，是组织本身长什么样。」</p>
+            <div class="dim-block">
+              <span>我做过的事</span>
+              <p>用 Claude + OpenClaw 搭起 JD 库、候选人追踪表、评估模板和结构化推荐语；以 HR 视角给 IT 团队写需求文档，推动「一键批量打招呼」上线；再把整套流程打包成可移植方案，同组直接复用。</p>
+            </div>
+            <div class="dim-block">
+              <span>对于 HR 而言</span>
+              <p>AI 在不断压缩多个基础岗位，面试评估的信度需要重做，组织可以更薄、但人才密度必须更高。<strong>这件事不只关乎效率，关乎怎么建组织</strong>——我想把它从招聘侧一直做到组织侧。</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- Plan -->
+<section class="section sec-plan section-blend" id="plan">
+  <div class="section-inner">
+    <div class="section-label reveal">If I join</div>
+    <h2 class="section-title reveal stagger-1">如果是我，会怎么开始</h2>
+    <div class="section-divider reveal stagger-2"></div>
+    <div class="plan-grid">
+      <div class="plan-col reveal stagger-1">
+        <div class="plan-step">Step 01</div>
+        <div class="plan-num">30<small>天</small></div>
+        <div class="plan-title">进项目组，先学会听懂</div>
+        <p>坐到美术和策划旁边，把在招岗位和作品风格一条条对上。先能听懂他们说的「风格不对」具体指什么，再谈推荐。</p>
+      </div>
+      <div class="plan-col reveal stagger-2">
+        <div class="plan-step">Step 02</div>
+        <div class="plan-num">60<small>天</small></div>
+        <div class="plan-title">补一张赛道人才地图</div>
+        <p>用做过的人才 Mapping 底子（按 T0–T2 分级管理），补一张对标吉比特与雷霆赛道的人才地图，让寻访从「翻渠道」变成「查地图」。</p>
+      </div>
+      <div class="plan-col reveal stagger-3">
+        <div class="plan-step">Step 03</div>
+        <div class="plan-num">90<small>天</small></div>
+        <div class="plan-title">留下一件能用的东西</div>
+        <p>把 AI 工作流在团队里跑通一遍，交一份可复用的评估模板或校招 SOP。不是交数据，是交方法——我走了，它还在跑。</p>
+      </div>
+    </div>
+    <p class="plan-close reveal">我最想证明的一件事：HR 不必是发 JD 的那个人，可以是让创作者愿意留下来的那个人。</p>
+  </div>
+</section>
+
 <!-- Stats -->
 <section class="stats-section sec-stats section-blend">
   <div class="stats-grid">
     <div class="reveal stagger-1">
-      <span class="stat-number" data-target="250" data-suffix="+">0+</span>
-      <div class="stat-label">电话初筛</div>
+      <span class="stat-number" data-target="440" data-suffix="">0</span>
+      <div class="stat-label">电话评估</div>
     </div>
     <div class="reveal stagger-2">
-      <span class="stat-number" data-target="135" data-suffix="+">0+</span>
-      <div class="stat-label">推荐业务</div>
+      <span class="stat-number" data-target="285" data-suffix="">0</span>
+      <div class="stat-label">推荐报告</div>
     </div>
     <div class="reveal stagger-3">
-      <span class="stat-number" data-target="5" data-suffix="">0</span>
-      <div class="stat-label">Offer 阶段</div>
+      <span class="stat-number" data-target="17" data-suffix="">0</span>
+      <div class="stat-label">份 Offer</div>
     </div>
     <div class="reveal stagger-4">
-      <span class="stat-number" data-target="44" data-suffix="">0</span>
-      <div class="stat-label">累计入职</div>
+      <span class="stat-number" data-target="76" data-suffix="">0</span>
+      <div class="stat-label">人交付</div>
     </div>
     <div class="reveal stagger-5">
-      <span class="stat-number" data-target="16" data-suffix="">0</span>
-      <div class="stat-label">管道活跃</div>
+      <span class="stat-number" data-target="19" data-suffix="">0</span>
+      <div class="stat-label">条活跃管线</div>
     </div>
     <div class="reveal">
-      <span class="stat-number" data-target="10" data-suffix="+">0+</span>
-      <div class="stat-label">竞赛奖项</div>
+      <span class="stat-number" data-target="20" data-suffix="+">0+</span>
+      <div class="stat-label">竞赛荣誉</div>
     </div>
   </div>
 </section>
@@ -409,7 +614,7 @@ img{max-width:100%;display:block}
     <div class="section-divider reveal stagger-2"></div>
     <div class="exp-list">
       <div class="exp-item reveal stagger-1">
-        <div class="exp-date">2026.07 — 至今 · 杭州</div>
+        <div class="exp-date">2026.06 — 2026.10 · 杭州</div>
         <div class="exp-header">
           <img class="exp-logo" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785493569427_8715_b2e1d5f172fd18a2adb10f9408f9a686.jpg" alt="网易" loading="lazy">
           <div>
@@ -419,14 +624,14 @@ img{max-width:100%;display:block}
         </div>
         <ul class="exp-details">
           <li>负责美术/策划/程序/测开多岗位全流程招聘</li>
-          <li>月内250+电话初筛，135+推荐业务，5人至Offer，16人管道活跃</li>
+          <li>累计440通电话评估、285份推荐报告、发放17份Offer</li>
           <li>深度参与AI寻访平台共建，输出需求文档与测试反馈</li>
           <li>搭建Claude+OpenClaw评估工作流，实现推荐语自动化</li>
           <li>参与校招活动组织与伯乐内推执行</li>
         </ul>
       </div>
       <div class="exp-item reveal stagger-2">
-        <div class="exp-date">2026.03 — 2026.07 · 上海</div>
+        <div class="exp-date">2026.02 — 2026.06 · 上海</div>
         <div class="exp-header">
           <img class="exp-logo" src="https://mb-mlbclaw-pub.nos-jd.163yun.com/uploads/20260731/1785493402919_4156_fdf3304d4313e34f83463b048d085e8a.jpg" alt="英富曼" loading="lazy">
           <div>
@@ -435,7 +640,7 @@ img{max-width:100%;display:block}
           </div>
         </div>
         <ul class="exp-details">
-          <li>独立负责多城市全流程实习生招聘，44人入职，到岗率90%</li>
+          <li>独立负责多城市全流程实习生招聘，76人到岗交付，到岗率90%</li>
           <li>周均面试25场，二面通过率60%</li>
           <li>统筹宁波两所高校校招项目，覆盖学生300+人</li>
           <li>主导入职/离职全流程：合同签署、证明开具、档案数字化</li>
@@ -472,7 +677,7 @@ img{max-width:100%;display:block}
     <div class="notes-list">
       <div class="note-item reveal stagger-1">
         <div class="note-date">2026.08</div>
-        <div class="note-title">44人入职背后：实习生批量招聘的SOP是怎么跑通的</div>
+        <div class="note-title">76人交付背后：实习生批量招聘的SOP是怎么跑通的</div>
       </div>
       <div class="note-item reveal stagger-2">
         <div class="note-date">2026.07</div>
@@ -637,6 +842,27 @@ img{max-width:100%;display:block}
     });
   }
 
+})();
+</script>
+<script>
+(function(){
+  var dims = Array.prototype.slice.call(document.querySelectorAll('.dim'));
+  dims.forEach(function(d){
+    var head = d.querySelector('.dim-head');
+    if(!head) return;
+    head.addEventListener('click', function(){
+      var willOpen = !d.classList.contains('open');
+      dims.forEach(function(o){
+        o.classList.remove('open');
+        var h = o.querySelector('.dim-head');
+        if(h) h.setAttribute('aria-expanded','false');
+      });
+      if(willOpen){
+        d.classList.add('open');
+        head.setAttribute('aria-expanded','true');
+      }
+    });
+  });
 })();
 </script>
 </body>
